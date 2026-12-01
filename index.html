@@ -16,7 +16,7 @@ main{max-width:1120px;margin:auto;padding:17px}.nav{display:flex;gap:8px;overflo
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
 <div class="stats"><div class="stat"><small>ألعاب مكتملة</small><strong id="played">0</strong></div><div class="stat"><small>أفضل نتيجة</small><strong id="best">0</strong></div><div class="stat"><small>خبرة XP</small><strong id="xp">0</strong></div><div class="stat"><small>أيام متتالية 🔥</small><strong id="streak">0</strong></div></div>
 <div class="sectitle"><h3>اختار تدريبك</h3><span class="subtle">30+ تدريب</span></div><div class="featuregrid">
-<button class="feature" onclick="openGameRandom()"><b>🎲 لعبة عشوائية</b><small>اختيار لعبة مفاجأة</small></button><button class="feature" onclick="quickMix()"><b>⚡ تحدي سريع</b><small>5 أسئلة من مهارات مختلفة</small></button><button class="feature" onclick="showPage('games')"><b>🧩 مكتبة الألعاب</b><small>تصفح كل التدريبات</small></button><button class="feature" onclick="showPage('progress')"><b>📈 تحليل أدائك</b><small>تابع نقاط قوتك وتقدمك</small></button></div>
+<button class="feature" onclick="openGameRandom()"><b>🎲 لعبة عشوائية</b><small>اختيار لعبة مفاجأة</small></button><button class="feature" onclick="quickMix()"><b>⚡ تحدي سريع</b><small>5 أسئلة · حوالي دقيقتين</small></button><button class="feature" onclick="showPage('games')"><b>🧩 مكتبة الألعاب</b><small>تصفح كل التدريبات</small></button><button class="feature" onclick="showPage('progress')"><b>📈 تحليل أدائك</b><small>تابع نقاط قوتك وتقدمك</small></button></div>
 <div class="sectitle"><h3>✨ مقترحة لك</h3><button class="smallbtn" onclick="openGameRandom()">بدّل</button></div><div class="grid" id="suggested"></div>
 </section>
 <section class="page" id="games"><div class="sectitle"><h3>🎮 مكتبة الألعاب</h3><span class="subtle" id="gamecount"></span></div><input class="searchbar" id="search" placeholder="ابحث عن لعبة أو مهارة..."><div class="filters" id="filters"></div><div class="grid" id="allgames"></div></section>
@@ -139,7 +139,7 @@ const SEEN_KEY='brainpro_seen_v5';let SEEN={};try{SEEN=JSON.parse(localStorage.g
 function seenHas(sig){return !!SEEN[sig]}
 function seenAdd(sig){SEEN[sig]=1;const k=Object.keys(SEEN);if(k.length>6000)for(let i=0;i<1500;i++)delete SEEN[k[i]];try{localStorage.setItem(SEEN_KEY,JSON.stringify(SEEN))}catch(e){}}
 let CURGAME=null,RETRY=0;function closeModal(){QID++;document.getElementById('modal').classList.remove('show')}
-function finish(score,skill='عام',ok=true){score=Math.max(1,Math.round(score));state.played++;state.points+=score;state.xp+=score;state.best=Math.max(state.best,score);state.scores.push(score);state.skill[skill]=(state.skill[skill]||0)+score;let today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastday!==today){state.streak=state.lastday===yesterday?state.streak+1:1;state.lastday=today}state.daily=Math.min(4,state.daily+1);save();toast(ok===false?'+'+score+' نقطة':'أحسنت! +'+score+' نقطة')}
+function finish(score,skill='عام',ok=true){score=Math.max(1,Math.round(score));state.played++;state.points+=score;state.xp+=score;state.best=Math.max(state.best,score);state.scores.push(score);state.skill[skill]=(state.skill[skill]||0)+score;let today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastday!==today){state.streak=state.lastday===yesterday?state.streak+1:1;state.lastday=today}state.daily=Math.min(4,state.daily+1);save();if(ok!==false)toast('أحسنت! +'+score+' نقطة')}
 function openGameRandom(){let g=games[Math.floor(Math.random()*games.length)];startGame(g[0]);}
 let qPickIds=[];function getRandomQuestion(filter='general'){let eligible=pool.map((q,i)=>({q,i})).filter(x=>filter==='general'||x.q[4]===filter);let fresh=eligible.filter(x=>!seenHas('T:'+x.q[0]));if(!fresh.length){eligible.forEach(x=>delete SEEN['T:'+x.q[0]]);fresh=eligible;toast('خلصت كل أسئلة القسم ده، هنبدأ من الأول بترتيب جديد')}let picked=fresh[Math.floor(Math.random()*fresh.length)];seenAdd('T:'+picked.q[0]);return picked.q}
 function quizOne(filter='general',callback){let q=getRandomQuestion(filter),options=q[1].map((v,i)=>({v,i})).sort(()=>Math.random()-.5);modal(`<h2>❓ سؤال تحدي</h2><p>${q[0]}</p><div class="options">${options.map(o=>`<button class="opt" onclick='answerTrivia(${o.i},${q[2]},${JSON.stringify(q[3])},${JSON.stringify(filter)},${callback?1:0})'>${o.v}</button>`).join('')}</div>`)}
@@ -760,15 +760,20 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
    const pool=fresh.length?fresh:bySkill[sk];
    if(pool.length)picks.push(pickOne(pool));
   });
-  let i=0;const p0=state.points;
-  (function next(){
-   if(i>=picks.length){
-    const gain=Math.max(0,state.points-p0);
-    const sk=Array.from(new Set(picks.map(function(g){return g[3]})));
-    modal('<h2>🏁 خلصت الجلسة المتنوعة</h2><p>'+picks.length+' ألعاب من '+sk.length+' مهارات: '+sk.join(' · ')+'</p><p>جمعت <b>'+gain+'</b> نقطة في الجلسة دي.</p><button class="primary" onclick="closeModal();showPage(\'eval\')">شوف تقييمك</button> <button class="smallbtn" onclick="closeModal()">تمام</button>');
-    return}
-   const g=picks[i++];startGame(g[0],next);
-  })();
+  const names=picks.map(function(g){return '• '+g[1]+' '+g[2]+' <span class="subtle">('+g[3]+')</span>'}).join('<br>');
+  modal('<h2>🎲 جلسة متنوعة</h2><p>'+picks.length+' ألعاب من مهارات مختلفة:</p><p class="subtle" style="line-height:2.1">'+names+'</p><p class="subtle">تقدر تبدأ الجلسة كلها أو لعبة واحدة بس.</p><button class="primary" onclick="window.__mixGo(5)">ابدأ الجلسة</button> <button class="smallbtn" onclick="window.__mixGo(1)">لعبة واحدة بس</button>');
+  window.__mixGo=function(limit){
+   closeModal();
+   const sel=picks.slice(0,Math.max(1,limit||1));const p0=state.points;let i=0;
+   (function next(){
+    if(i>=sel.length){
+     const gain=Math.max(0,state.points-p0);
+     const sk=Array.from(new Set(sel.map(function(g){return g[3]})));
+     modal('<h2>🏁 خلصت الجلسة</h2><p>'+(sel.length===1?'لعبة واحدة ('+sk.join(' · ')+')':sel.length+' ألعاب من '+sk.length+' مهارات: '+sk.join(' · '))+'</p><p>جمعت <b>'+gain+'</b> نقطة.</p><button class="primary" onclick="closeModal();showPage(\'eval\')">شوف تقييمك</button> <button class="smallbtn" onclick="closeModal()">تمام</button>');
+     return}
+    const g=sel[i++];startGame(g[0],next);
+   })();
+  };
  };
  /* 4) home: quick mix first, random becomes a mixed session */
  try{
