@@ -10,7 +10,7 @@ main{max-width:1120px;margin:auto;padding:17px}.nav{display:flex;gap:8px;overflo
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}header{padding:12px 14px}main{padding:13px}.hero{padding:19px}.hero:after{font-size:85px}}
 @media(max-width:390px){.grid{gap:8px}.gamecard{padding:12px;min-height:175px}.gamecard h4{font-size:15px}.gamecard p{font-size:12px}.chip{padding:7px 9px;font-size:13px}}
 </style></head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v5 β</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v5 γ</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -525,6 +525,168 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
  const osp=window.showPage;
  window.showPage=function(id){osp.apply(this,arguments);try{ensure();renderEval();renderHomeCards();syncTimer()}catch(e){try{console.error('showPage hook',e&&e.message||e)}catch(_){}}};
  ensure();syncTimer();renderEval();renderHomeCards();
+})();
+</script>
+
+<script>
+/* ===== v3-gamma: ten more games (IQ, focus, vision, speed, language) ===== */
+(function(){
+ function rand(n){return Math.floor(Math.random()*n)}
+ function pickN(a,n){const b=a.slice();const out=[];while(out.length<n&&b.length)out.push(b.splice(rand(b.length),1)[0]);return out}
+ function pick(a){return a[rand(a.length)]}
+ const NEW=[];
+ function reg(id,icon,name,skill,desc,fn){NEW.push({id:id,fn:fn});games.push([id,icon,name,skill,desc,id])}
+ /* 1) العدد التالي */
+ function series2(cb){
+  const r=Math.random();let seq,ans;
+  if(r<0.4){const a=2+rand(9),d=2+rand(8);seq=[a,a+d,a+2*d,a+3*d];ans=a+4*d}
+  else if(r<0.65){const a=2+rand(4),m=2+rand(2);seq=[a,a*m,a*m*m,a*m*m*m];ans=a*m*m*m*m}
+  else if(r<0.85){const n=2+rand(5);seq=[n*n,(n+1)*(n+1),(n+2)*(n+2),(n+3)*(n+3)];ans=(n+4)*(n+4)}
+  else {const a=3+rand(9),d=3+rand(6),e=1+rand(3);seq=[a,a+d,a+d-e,a+2*d-e];ans=a+2*d-2*e}
+  const opts=[ans,ans+1,ans-1,ans+2].filter(function(v,i,a){return a.indexOf(v)===i&&v>0});
+  pickGame('📈 العدد التالي',seq.join(' • ')+' • ؟',opts,ans,cb,'رياضيات');
+ }
+ /* 2) العدد الشاذ */
+ function oddnum(cb){
+  const t=rand(3);let nums,ans;
+  function ev(){return 2*(2+rand(20))}
+  function od(){return 2*rand(20)+1}
+  if(t===0){nums=[ev(),ev(),ev(),od()];ans=nums[3]}
+  else if(t===1){nums=[od(),od(),od(),ev()];ans=nums[3]}
+  else if(t===2){nums=[3*(2+rand(12)),3*(2+rand(12)),3*(2+rand(12)),3*rand(12)+1];ans=nums[3]}
+  else {const sq=[4,9,16,25,36,49,64,81];nums=pickN(sq,3);nums.push(10+rand(60));ans=nums[3]}
+  nums=nums.slice().sort(function(){return Math.random()-.5});
+  pickGame('🎲 العدد الشاذ','أي عدد لا ينتمي للمجموعة؟',nums,ans,cb,'منطق');
+ }
+ /* 3) أي التعبيرين أكبر */
+ function exprcmp(cb){
+  function mk(){const a=2+rand(8),b=2+rand(8),c=1+rand(9),t=rand(3);
+   if(t===0)return {s:a+' × '+b+' + '+c,v:a*b+c};
+   if(t===1)return {s:a+' + '+b+' × '+c,v:a+b*c};
+   return {s:a+' × '+b+' − '+c,v:a*b-c}}
+  let A=mk(),B=mk(),t=0;
+  while(A.v===B.v&&t<12){B=mk();t++}
+  if(A.v===B.v){B={s:B.s+' + 1',v:B.v+1}}
+  const ans=A.v>B.v?A.s:B.s;
+  pickGame('⚖️ أي التعبيرين أكبر',A.s+'  أم  '+B.s+' ؟',[A.s,B.s],ans,cb,'رياضيات');
+ }
+ /* 4) مصفوفة الأنماط */
+ function matrix(cb){
+  const syms=['▲','■','●','★','◆','✚'];
+  const p=pickN(syms,3);
+  const q='<span style="direction:ltr;display:inline-block;text-align:center;font-size:24px;line-height:1.6">'+p[0]+' '+p[1]+' '+p[2]+'<br>'+p[1]+' '+p[2]+' '+p[0]+'<br>'+p[2]+' '+p[0]+' ؟</span>';
+  pickGame('🔲 مصفوفة الأنماط','كل صف يتحرك خطوة واحدة. ما الشكل الناقص؟<br>'+q,syms,p[1],cb,'منطق');
+ }
+ /* 5) التناظر اللفظي */
+ const ANA=[
+  ['قلم','كتابة','سكين','تقطيع','طبخ','حديد','ملعقة'],
+  ['طبيب','مستشفى','معلم','مدرسة','كتاب','طالب','فصل'],
+  ['عطش','ماء','جوع','طعام','نوم','سرير','تعب'],
+  ['سمكة','بحر','طائر','سماء','شجرة','ورقة','غابة'],
+  ['مفتاح','باب','كلمة سر','حساب','رقم','شاشة','هاتف'],
+  ['شمس','نهار','قمر','ليل','نجم','سماء','ضوء'],
+  ['قدم','حذاء','يد','قفاز','إصبع','خاتم','ذراع'],
+  ['عين','نظارة','أذن','سماعة','صوت','موسيقى','رأس'],
+  ['سيارة','طريق','طائرة','مطار','سفر','محرك','وقود'],
+  ['مطر','مظلة','شمس','قبعة','حرارة','صيف','نور'],
+  ['ورقة','قلم','خبز','فرن','طعام','مطبخ','دقيق'],
+  ['مريض','دواء','جائع','طعام','صحة','مستشفى','تعب']
+ ];
+ function analogy(cb){
+  const it=pick(ANA);
+  const opts=[it[3],it[4],it[5],it[6]];
+  pickGame('🔗 التناظر اللفظي',it[0]+' : '+it[1]+'  =  '+it[2]+' : ؟',opts,it[3],cb,'لغة');
+ }
+ /* 6) الفرق بين الشبكتين */
+ function finddiff(cb){
+  const syms=['▲','■','●','★','◆','✚'];
+  const base=Array.from({length:16},function(){return pick(syms)});
+  const other=base.slice();const k=rand(16);
+  const alt=syms.filter(function(x){return x!==base[k]});
+  other[k]=pick(alt);
+  modal('<h2>🔍 الفرق بين الشبكتين</h2><p>الشبكتان متطابقتان إلا خانة واحدة. اضغط الخانة المختلفة في الشبكة ب.</p><div class="subtle">الشبكة أ</div><div class="cardsgrid" style="gap:5px;max-width:250px;margin:0 auto">'+base.map(function(x){return '<div class="tile">'+x+'</div>'}).join('')+'</div><div class="subtle" style="margin-top:10px">الشبكة ب</div><div class="cardsgrid" style="gap:5px;max-width:250px;margin:0 auto">'+other.map(function(x,i){return '<button class="tile" data-q="__Q__" data-pick="'+i+'">'+x+'</button>'}).join('')+'</div>');
+  window.__pick=function(i){
+   const ok=i===k;finish(ok?20:5,'ملاحظة');
+   modal('<h2>'+(ok?'صحيح ✓':'الخانة المختلفة كانت رقم '+(k+1))+'</h2><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>');
+  };
+ }
+ /* 7) المرآة */
+ function mirror(cb){
+  const syms=['◀','▶','▲','▼','●','■'];
+  const row=pickN(syms,3);
+  const sw={'◀':'▶','▶':'◀'};
+  const mir=row.slice().reverse().map(function(x){return sw[x]||x}).join(' ');
+  const w1=row.slice().reverse().join(' ');
+  const w2=row.slice().join(' ');
+  const w3=row.slice().map(function(x){return sw[x]||x}).join(' ');
+  const opts=[mir,w1,w2,w3].filter(function(v,i,a){return a.indexOf(v)===i});
+  pickGame('🪞 المرآة','الشكل: '+row.join(' ')+' — ما شكله في المرآة الأفقية؟',opts,mir,cb,'مكاني');
+ }
+ /* 8) رتّب بسرعة */
+ function sortfast(cb){
+  const n=5;
+  const nums=[...new Set(Array.from({length:n+4},function(){return 10+rand(90)}))].slice(0,n);
+  const sorted=nums.slice().sort(function(a,b){return a-b});
+  let idx=0;
+  function draw(){
+   const done=sorted.slice(0,idx);
+   modal('<h2>🔢 رتّب بسرعة</h2><p>اضغط الأرقام من الأصغر للأكبر — '+idx+' من '+n+'</p><div class="options">'+nums.map(function(v){
+    return '<button class="opt" data-q="__Q__" data-pick="'+v+'"'+(done.indexOf(v)>=0?' disabled style="opacity:.35"':'')+'>'+v+'</button>'}).join('')+'</div>');
+   window.__pick=function(v){
+    if(v===sorted[idx]){idx++;if(idx>=n){finish(20,'سرعة');modal('<h2>صحيح ✓</h2><p>رتّبتها كلها بالترتيب.</p><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>');return}draw()}
+    else{finish(5,'سرعة');modal('<h2>الترتيب الصحيح</h2><p>'+sorted.join(' • ')+'</p><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>')}
+   };
+  }
+  draw();
+ }
+ /* 9) اضغط / لا تضغط */
+ function gonogo(cb){
+  const rounds=5;let i=0,score=0;
+  const PAL=[['#3ecf8e','أخضر'],['#ef4444','أحمر'],['#3b82f6','أزرق'],['#eab308','أصفر']];
+  function next(){
+   if(i>=rounds){const s=Math.max(5,score);finish(s,'تركيز');modal('<h2>نتيجتك '+score+' من '+(rounds*4)+'</h2><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>');return}
+   const c=pick(PAL);const go=c[1]==='أخضر';i++;
+   modal('<h2>🟢 اضغط / لا تضغط</h2><p>اضغط فقط لو اللون أخضر ('+i+' من '+rounds+')</p><div class="playstage"><div style="width:110px;height:110px;border-radius:50%;background:'+c[0]+';margin:auto"></div></div><div class="options"><button class="opt" data-q="__Q__" data-pick="1">اضغط</button><button class="opt" data-q="__Q__" data-pick="0">لا تضغط</button></div>');
+   window.__pick=function(v){
+    const ok=((v===1)===go);if(ok)score+=4;
+    modal('<h2>'+(ok?'صح ✓':'غلط')+'</h2><p>'+(go?'كان لازم تضغط':'كان لازم ما تضغطش')+'</p><button class="primary" onclick="closeModal();window.__goNext?.()">التالي</button>');
+   };
+  }
+  window.__goNext=next;next();
+ }
+ /* 10) الحرف الناقص */
+ const WORDS=['كتاب','مدرسة','شمس','قمر','بحر','نافذة','سيارة','مفتاح','حاسوب','مطبخ','صديق','حديقة','مستشفى','طائرة','ملعقة','مكتبة','سحابة','نجمة'];
+ function wordmiss(cb){
+  const w=pick(WORDS);
+  const i=1+rand(w.length-1);
+  const correct=w[i];
+  const shown=w.slice(0,i)+'_'+w.slice(i+1);
+  const letters='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+  const opts=[correct];
+  let guard=0;
+  while(opts.length<4&&guard<80){const L=pick(letters);if(opts.indexOf(L)<0)opts.push(L);guard++}
+  pickGame('🔤 الحرف الناقص','ما الحرف الناقص؟<br><b style="font-size:30px">'+shown+'</b>',opts,correct,cb,'لغة');
+ }
+ reg('series2','📈','العدد التالي','رياضيات','اكتشف القاعدة وأكمل المتسلسلة.',series2);
+ reg('oddnum','🎲','العدد الشاذ','منطق','اختر العدد الذي لا ينتمي للمجموعة.',oddnum);
+ reg('exprcmp','⚖️','أي التعبيرين أكبر','رياضيات','قارن تعبيرين حسابيين بسرعة.',exprcmp);
+ reg('matrix','🔲','مصفوفة الأنماط','منطق','اكتشف قاعدة الصفوف واختر الناقص.',matrix);
+ reg('analogy','🔗','التناظر اللفظي','لغة','أكمل العلاقة بين الكلمات.',analogy);
+ reg('finddiff','🔍','الفرق بين الشبكتين','ملاحظة','قارن شبكتين واعثر على الخانة المختلفة.',finddiff);
+ reg('mirror','🪞','المرآة','مكاني','تخيل الشكل معكوسًا أفقيًا.',mirror);
+ reg('sortfast','🔢','رتّب بسرعة','سرعة','رتّب الأرقام تصاعديًا بأسرع وقت.',sortfast);
+ reg('gonogo','🟢','اضغط / لا تضغط','تركيز','اضغط فقط عند ظهور الإشارة الصحيحة.',gonogo);
+ reg('wordmiss','🔤','الحرف الناقص','لغة','أكمل الكلمة بالحرف الصحيح.',wordmiss);
+ const osg=window.startGame;
+ window.startGame=function(id,cb){
+  for(let i=0;i<NEW.length;i++){if(NEW[i].id===id){
+   if(CURGAME!==id)RETRY=0;
+   CURGAME=id;window.__gameNext=(typeof cb==='function')?cb:null;
+   return NEW[i].fn(cb);
+  }}
+  return osg.apply(this,arguments);
+ };
+ try{renderGames();renderSuggested()}catch(e){}
 })();
 </script>
 </body></html>
