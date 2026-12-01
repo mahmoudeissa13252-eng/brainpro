@@ -10,7 +10,7 @@ main{max-width:1120px;margin:auto;padding:17px}.nav{display:flex;gap:8px;overflo
 @media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}header{padding:12px 14px}main{padding:13px}.hero{padding:19px}.hero:after{font-size:85px}}
 @media(max-width:390px){.grid{gap:8px}.gamecard{padding:12px;min-height:175px}.gamecard h4{font-size:15px}.gamecard p{font-size:12px}.chip{padding:7px 9px;font-size:13px}}
 </style></head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v5 γ</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v5 δ</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -139,7 +139,7 @@ const SEEN_KEY='brainpro_seen_v5';let SEEN={};try{SEEN=JSON.parse(localStorage.g
 function seenHas(sig){return !!SEEN[sig]}
 function seenAdd(sig){SEEN[sig]=1;const k=Object.keys(SEEN);if(k.length>6000)for(let i=0;i<1500;i++)delete SEEN[k[i]];try{localStorage.setItem(SEEN_KEY,JSON.stringify(SEEN))}catch(e){}}
 let CURGAME=null,RETRY=0;function closeModal(){QID++;document.getElementById('modal').classList.remove('show')}
-function finish(score,skill='عام'){score=Math.max(1,Math.round(score));state.played++;state.points+=score;state.xp+=score;state.best=Math.max(state.best,score);state.scores.push(score);state.skill[skill]=(state.skill[skill]||0)+score;let today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastday!==today){state.streak=state.lastday===yesterday?state.streak+1:1;state.lastday=today}state.daily=Math.min(4,state.daily+1);save();toast('أحسنت! +'+score+' نقطة')}
+function finish(score,skill='عام',ok=true){score=Math.max(1,Math.round(score));state.played++;state.points+=score;state.xp+=score;state.best=Math.max(state.best,score);state.scores.push(score);state.skill[skill]=(state.skill[skill]||0)+score;let today=new Date().toISOString().slice(0,10),yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10);if(state.lastday!==today){state.streak=state.lastday===yesterday?state.streak+1:1;state.lastday=today}state.daily=Math.min(4,state.daily+1);save();toast(ok===false?'+'+score+' نقطة':'أحسنت! +'+score+' نقطة')}
 function openGameRandom(){let g=games[Math.floor(Math.random()*games.length)];startGame(g[0]);}
 let qPickIds=[];function getRandomQuestion(filter='general'){let eligible=pool.map((q,i)=>({q,i})).filter(x=>filter==='general'||x.q[4]===filter);let fresh=eligible.filter(x=>!seenHas('T:'+x.q[0]));if(!fresh.length){eligible.forEach(x=>delete SEEN['T:'+x.q[0]]);fresh=eligible;toast('خلصت كل أسئلة القسم ده، هنبدأ من الأول بترتيب جديد')}let picked=fresh[Math.floor(Math.random()*fresh.length)];seenAdd('T:'+picked.q[0]);return picked.q}
 function quizOne(filter='general',callback){let q=getRandomQuestion(filter),options=q[1].map((v,i)=>({v,i})).sort(()=>Math.random()-.5);modal(`<h2>❓ سؤال تحدي</h2><p>${q[0]}</p><div class="options">${options.map(o=>`<button class="opt" onclick='answerTrivia(${o.i},${q[2]},${JSON.stringify(q[3])},${JSON.stringify(filter)},${callback?1:0})'>${o.v}</button>`).join('')}</div>`)}
@@ -538,13 +538,13 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
  function reg(id,icon,name,skill,desc,fn){NEW.push({id:id,fn:fn});games.push([id,icon,name,skill,desc,id])}
  /* 1) العدد التالي */
  function series2(cb){
-  const r=Math.random();let seq,ans;
-  if(r<0.4){const a=2+rand(9),d=2+rand(8);seq=[a,a+d,a+2*d,a+3*d];ans=a+4*d}
-  else if(r<0.65){const a=2+rand(4),m=2+rand(2);seq=[a,a*m,a*m*m,a*m*m*m];ans=a*m*m*m*m}
-  else if(r<0.85){const n=2+rand(5);seq=[n*n,(n+1)*(n+1),(n+2)*(n+2),(n+3)*(n+3)];ans=(n+4)*(n+4)}
-  else {const a=3+rand(9),d=3+rand(6),e=1+rand(3);seq=[a,a+d,a+d-e,a+2*d-e];ans=a+2*d-2*e}
+  const r=Math.random();let seq,ans,why='';
+  if(r<0.4){const a=2+rand(9),d=2+rand(8);seq=[a,a+d,a+2*d,a+3*d];ans=a+4*d;why='القاعدة: نضيف '+d+' كل مرة'}
+  else if(r<0.65){const a=2+rand(4),m=2+rand(2);seq=[a,a*m,a*m*m,a*m*m*m];ans=a*m*m*m*m;why='القاعدة: نضرب في '+m+' كل مرة'}
+  else if(r<0.85){const n=2+rand(5);seq=[n*n,(n+1)*(n+1),(n+2)*(n+2),(n+3)*(n+3)];ans=(n+4)*(n+4);why='القاعدة: مربعات أعداد متتالية، فالتالي '+ans}
+  else {const a=3+rand(9),d=3+rand(6),e=1+rand(3);seq=[a,a+d,a+d-e,a+2*d-e];ans=a+2*d-2*e;why='القاعدة: نضيف '+d+' ثم نطرح '+e+' بالتبادل'}
   const opts=[ans,ans+1,ans-1,ans+2].filter(function(v,i,a){return a.indexOf(v)===i&&v>0});
-  pickGame('📈 العدد التالي',seq.join(' • ')+' • ؟',opts,ans,cb,'رياضيات');
+  pickGame('📈 العدد التالي',seq.join(' • ')+' • ؟',opts,ans,cb,'رياضيات',null,why);
  }
  /* 2) العدد الشاذ */
  function oddnum(cb){
@@ -556,7 +556,8 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   else if(t===2){nums=[3*(2+rand(12)),3*(2+rand(12)),3*(2+rand(12)),3*rand(12)+1];ans=nums[3]}
   else {const sq=[4,9,16,25,36,49,64,81];nums=pickN(sq,3);nums.push(10+rand(60));ans=nums[3]}
   nums=nums.slice().sort(function(){return Math.random()-.5});
-  pickGame('🎲 العدد الشاذ','أي عدد لا ينتمي للمجموعة؟',nums,ans,cb,'منطق');
+  const why=t===0?'الباقي كلهم أعداد زوجية':t===1?'الباقي كلهم أعداد فردية':t===2?'الباقي كلهم من مضاعفات 3':'الباقي كلهم مربعات كاملة';
+  pickGame('🎲 العدد الشاذ','أي عدد لا ينتمي للمجموعة؟',nums,ans,cb,'منطق',null,why);
  }
  /* 3) أي التعبيرين أكبر */
  function exprcmp(cb){
@@ -568,14 +569,14 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   while(A.v===B.v&&t<12){B=mk();t++}
   if(A.v===B.v){B={s:B.s+' + 1',v:B.v+1}}
   const ans=A.v>B.v?A.s:B.s;
-  pickGame('⚖️ أي التعبيرين أكبر',A.s+'  أم  '+B.s+' ؟',[A.s,B.s],ans,cb,'رياضيات');
+  pickGame('⚖️ أي التعبيرين أكبر',A.s+'  أم  '+B.s+' ؟',[A.s,B.s],ans,cb,'رياضيات',null,A.s+' = '+A.v+'، و'+B.s+' = '+B.v);
  }
  /* 4) مصفوفة الأنماط */
  function matrix(cb){
   const syms=['▲','■','●','★','◆','✚'];
   const p=pickN(syms,3);
   const q='<span style="direction:ltr;display:inline-block;text-align:center;font-size:24px;line-height:1.6">'+p[0]+' '+p[1]+' '+p[2]+'<br>'+p[1]+' '+p[2]+' '+p[0]+'<br>'+p[2]+' '+p[0]+' ؟</span>';
-  pickGame('🔲 مصفوفة الأنماط','كل صف يتحرك خطوة واحدة. ما الشكل الناقص؟<br>'+q,syms,p[1],cb,'منطق');
+  pickGame('🔲 مصفوفة الأنماط','كل صف يتحرك خطوة واحدة. ما الشكل الناقص؟<br>'+q,syms,p[1],cb,'منطق',null,'كل صف يتحرك خطوة، فالناقص هو '+p[1]);
  }
  /* 5) التناظر اللفظي */
  const ANA=[
@@ -595,7 +596,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
  function analogy(cb){
   const it=pick(ANA);
   const opts=[it[3],it[4],it[5],it[6]];
-  pickGame('🔗 التناظر اللفظي',it[0]+' : '+it[1]+'  =  '+it[2]+' : ؟',opts,it[3],cb,'لغة');
+  pickGame('🔗 التناظر اللفظي',it[0]+' : '+it[1]+'  =  '+it[2]+' : ؟',opts,it[3],cb,'لغة',null,it[0]+' تُستخدم في '+it[1]+'، وكذلك '+it[2]+' تُستخدم في '+it[3]);
  }
  /* 6) الفرق بين الشبكتين */
  function finddiff(cb){
@@ -620,7 +621,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   const w2=row.slice().join(' ');
   const w3=row.slice().map(function(x){return sw[x]||x}).join(' ');
   const opts=[mir,w1,w2,w3].filter(function(v,i,a){return a.indexOf(v)===i});
-  pickGame('🪞 المرآة','الشكل: '+row.join(' ')+' — ما شكله في المرآة الأفقية؟',opts,mir,cb,'مكاني');
+  pickGame('🪞 المرآة','الشكل: '+row.join(' ')+' — ما شكله في المرآة الأفقية؟',opts,mir,cb,'مكاني',null,'المرآة تعكس الترتيب وتقلب الاتجاه: '+mir);
  }
  /* 8) رتّب بسرعة */
  function sortfast(cb){
@@ -665,7 +666,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   const opts=[correct];
   let guard=0;
   while(opts.length<4&&guard<80){const L=pick(letters);if(opts.indexOf(L)<0)opts.push(L);guard++}
-  pickGame('🔤 الحرف الناقص','ما الحرف الناقص؟<br><b style="font-size:30px">'+shown+'</b>',opts,correct,cb,'لغة');
+  pickGame('🔤 الحرف الناقص','ما الحرف الناقص؟<br><b style="font-size:30px">'+shown+'</b>',opts,correct,cb,'لغة',null,'الكلمة كاملة: '+w);
  }
  reg('series2','📈','العدد التالي','رياضيات','اكتشف القاعدة وأكمل المتسلسلة.',series2);
  reg('oddnum','🎲','العدد الشاذ','منطق','اختر العدد الذي لا ينتمي للمجموعة.',oddnum);
@@ -687,6 +688,117 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   return osg.apply(this,arguments);
  };
  try{renderGames();renderSuggested()}catch(e){}
+})();
+</script>
+
+<script>
+/* ===== v3-delta: explanations after mistakes, honest no-repeat note, mixed session ===== */
+(function(){
+ /* 1) pickGame with a one-line explanation on a wrong answer */
+ const opg=window.pickGame;
+ window.pickGame=function(title,question,opts,answer,cb,skill,extra,explain){
+  window.__gameNext=(typeof cb==='function')?cb:null;
+  let ans=String(answer);let list=[];(opts||[]).forEach(function(x){x=String(x);if(list.indexOf(x)<0)list.push(x)});
+  if(list.indexOf(ans)<0)list.push(ans);
+  const sig=title+'|'+question+'|'+(extra||'');
+  if(seenHas(sig)&&RETRY<20&&CURGAME){RETRY++;return startGame(CURGAME,cb)}
+  RETRY=0;seenAdd(sig);
+  const arr=list.slice().sort(function(){return Math.random()-.5});
+  modal('<h2>'+title+'</h2><p>'+question+'</p><div class="options">'+arr.map(function(x,n){return '<button class="opt" data-q="__Q__" data-pick="'+n+'">'+x+'</button>'}).join('')+'</div>');
+  window.__pick=function(n){
+   const ok=arr[n]===ans;finish(ok?20:5,skill,ok);
+   const ex=ok?'':'<p class="subtle" style="color:#cfe0ff;line-height:1.8">'+((explain&&String(explain).length)?explain:'راجع السؤال وجرب مرة أخرى.')+'</p>';
+   modal('<h2>'+(ok?'صحيح ✓':'الإجابة الصحيحة')+'</h2><p>'+ans+'</p>'+ex+'<button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>');
+  };
+ };
+ /* 2) same games, now with an explanation */
+ window.math=function(cb){
+  const a=Math.floor(Math.random()*80)+10,b=Math.floor(Math.random()*60)+5,op=['+','−','×'][Math.floor(Math.random()*3)];
+  const ans=op==='+'?a+b:(op==='−'?a-b:a*b);
+  const opts=[ans,ans+1+Math.floor(Math.random()*8),ans-1-Math.floor(Math.random()*6),ans+10+Math.floor(Math.random()*10)];
+  pickGame('⚡ الحساب الذهني',a+' '+op+' '+b+' = ؟',opts,ans,cb,'رياضيات',null,a+' '+op+' '+b+' = '+ans);
+ };
+ window.estimate=function(cb){
+  const a=Math.floor(Math.random()*90)+20,b=Math.floor(Math.random()*30)+5;
+  const ans=Math.round(a*b/10)*10;
+  const opts=[ans,ans+20,ans-30,ans+50].sort(function(){return Math.random()-.5});
+  pickGame('🎯 التقدير السريع','تقريبًا '+a+' × '+b+' يساوي؟',opts,ans,cb,'رياضيات',null,a+' × '+b+' = '+(a*b)+'، وأقرب تقدير '+ans);
+ };
+ window.pattern=function(cb){
+  const base=Math.floor(Math.random()*10)+2,diff=Math.floor(Math.random()*8)+2;
+  const seq=[base,base+diff,base+2*diff,base+3*diff],ans=base+4*diff;
+  const opts=[ans,ans+diff,ans-2,ans+3].sort(function(){return Math.random()-.5});
+  pickGame('🔁 اكتشف النمط',seq.join(' • ')+' • ؟',opts,ans,cb,'منطق',null,'القاعدة: نضيف '+diff+' كل مرة');
+ };
+ window.compare=function(cb){
+  let a=Math.floor(Math.random()*900)+10,b=Math.floor(Math.random()*900)+10;if(a===b)b=a+7;
+  pickGame('⚖️ الأكبر والأصغر','أي رقم أكبر: '+a+' أم '+b+'؟',[a,b],a>b?a:b,cb,'سرعة',null,'الأكبر هو '+Math.max(a,b));
+ };
+ window.fraction=function(cb){
+  const x=Math.floor(Math.random()*8)+2,y=Math.floor(Math.random()*8)+2;
+  const A=x+'/'+(x+y),B=y+'/'+(x+y);
+  const ans=x>y?A:B;
+  const opts=[A,B,'1/2','1/3'].filter(function(v,i,arr){return arr.indexOf(v)===i}).sort(function(){return Math.random()-.5});
+  pickGame('➗ الكسور والنسب','أي كسر أكبر؟ '+A+' أم '+B+'؟',opts,ans,cb,'رياضيات',null,'المقام واحد، فالأكبر هو صاحب البسط الأكبر: '+ans);
+ };
+ /* 3) recently played + a mixed session */
+ const osg=window.startGame;
+ window.startGame=function(id,cb){
+  try{if(typeof id==='string'){state.recent=state.recent||[];if(state.recent[state.recent.length-1]!==id)state.recent.push(id);if(state.recent.length>12)state.recent=state.recent.slice(-12)}}catch(e){}
+  return osg.apply(this,arguments);
+ };
+ function pickOne(a){return a[Math.floor(Math.random()*a.length)]}
+ window.mixSession=function(){
+  const recent=state.recent||[];
+  const bySkill={};
+  games.forEach(function(g){(bySkill[g[3]]=bySkill[g[3]]||[]).push(g)});
+  const skills=Object.keys(bySkill).sort(function(){return Math.random()-.5});
+  const picks=[];
+  skills.forEach(function(sk){
+   if(picks.length>=5)return;
+   const fresh=bySkill[sk].filter(function(g){return recent.indexOf(g[0])<0});
+   const pool=fresh.length?fresh:bySkill[sk];
+   if(pool.length)picks.push(pickOne(pool));
+  });
+  let i=0;const p0=state.points;
+  (function next(){
+   if(i>=picks.length){
+    const gain=Math.max(0,state.points-p0);
+    const sk=Array.from(new Set(picks.map(function(g){return g[3]})));
+    modal('<h2>🏁 خلصت الجلسة المتنوعة</h2><p>'+picks.length+' ألعاب من '+sk.length+' مهارات: '+sk.join(' · ')+'</p><p>جمعت <b>'+gain+'</b> نقطة في الجلسة دي.</p><button class="primary" onclick="closeModal();showPage(\'eval\')">شوف تقييمك</button> <button class="smallbtn" onclick="closeModal()">تمام</button>');
+    return}
+   const g=picks[i++];startGame(g[0],next);
+  })();
+ };
+ /* 4) home: quick mix first, random becomes a mixed session */
+ try{
+  const fg=document.querySelector('#home .featuregrid');
+  if(fg){
+   const btns=[].slice.call(fg.children);
+   const quick=btns.filter(function(b){return b.textContent.indexOf('تحدي سريع')>=0})[0];
+   if(quick)fg.insertBefore(quick,fg.firstChild);
+   const rnd=btns.filter(function(b){return b.textContent.indexOf('لعبة عشوائية')>=0})[0];
+   if(rnd){rnd.innerHTML='<b>🎲 جلسة متنوعة</b><small>5 ألعاب من مهارات مختلفة</small>';rnd.onclick=window.mixSession}
+  }
+ }catch(e){}
+ /* 5) honest note about the saved question history + a clear button */
+ function seenCount(){try{return Object.keys(JSON.parse(localStorage.getItem('brainpro_seen_v5')||'{}')).length}catch(e){return 0}}
+ const sec=document.getElementById('eval');
+ if(sec){
+  const box=document.createElement('div');box.id='evalextra';
+  box.innerHTML='<div class="sectitle"><h3>عن التقييم والأسئلة</h3></div><div class="panel"><p class="subtle">لو المهارة فيها أقل من 5 جولات، النسبة تعتبر تقديرًا مبدئيًا وليست قياسًا ثابتًا.</p><p class="subtle" id="seencount"></p><p class="subtle">عدم تكرار الأسئلة يسري على هذا المتصفح طول ما بياناته محفوظة. لو مسحت بيانات الموقع، السجل يبدأ من الأول.</p><button class="smallbtn" onclick="window.__clearSeen()">مسح سجل الأسئلة</button></div>';
+  sec.appendChild(box);
+ }
+ window.__refreshSeen=function(){const el=document.getElementById('seencount');if(el)el.textContent='الأسئلة المحفوظة على هذا المتصفح: '+seenCount()};
+ window.__clearSeen=function(){
+  ['brainpro_seen_v5','brainpro_puzzle_hist_v3','brainpro_directions_history_v2','brainpro_shape_history','brainpro_synonym_history_v2','brainpro_opposite_history_v2','brainpro_path_history_v2'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  try{SEEN={}}catch(e){}
+  toast('تم مسح سجل الأسئلة');
+  setTimeout(function(){location.reload()},700);
+ };
+ const osp2=window.showPage;
+ window.showPage=function(id){osp2.apply(this,arguments);try{window.__refreshSeen()}catch(e){}};
+ window.__refreshSeen();
 })();
 </script>
 </body></html>
