@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f1226">
+<title>براين برو - تحدي الذكاء والتركيز</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;min-height:100%;background:#0f1226;color:#f2f4ff;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+body{display:flex;justify-content:center}
+#app>*{flex-shrink:0}
+#app{width:100%;max-width:480px;min-height:100%;padding:14px 16px 28px;display:flex;flex-direction:column;background:radial-gradient(circle at 80% -10%,#2b2f6b 0,#0f1226 55%)}
+h1{margin:6px 0 2px;font-size:28px}
+.sub{color:#9aa3d6;font-size:14px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{background:#1b2048;border-radius:20px;padding:6px 12px;font-size:13px;color:#cfd6ff}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;color:#10132b;background:linear-gradient(135deg,#ffd166,#ff9f43);cursor:pointer;margin:8px 0;font-family:inherit}
+.btn.sec{background:#1b2048;color:#f2f4ff}
+.btn:active{transform:scale(.98)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#171b3d;border:1px solid #272d63;border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;font-family:inherit;color:#f2f4ff;font-size:16px}
+.card .e{font-size:30px;display:block;margin-bottom:4px}
+.card small{color:#9aa3d6;display:block;margin-top:4px;font-size:12px}
+.bar{height:8px;background:#1b2048;border-radius:8px;overflow:hidden;margin:10px 0}
+.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4cd7a5,#ffd166)}
+.qbox{background:#171b3d;border:1px solid #272d63;border-radius:20px;padding:22px 14px;text-align:center;margin:8px 0 14px;min-height:130px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.qtitle{color:#9aa3d6;font-size:14px;margin-bottom:8px}
+.qmain{font-size:30px;font-weight:800;direction:ltr;letter-spacing:1px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:2px solid #2c3370;background:#1b2048;color:#f2f4ff;border-radius:16px;padding:18px 6px;font-size:24px;font-weight:700;cursor:pointer;font-family:inherit;direction:ltr;min-height:64px}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:#1f7a57;border-color:#4cd7a5}
+.opt.bad{background:#8a2c3b;border-color:#ff6b81}
+.opt.dim{opacity:.55}
+.opt.color{color:#fff}
+.mem{display:grid;gap:8px;margin:6px auto;width:100%;max-width:340px}
+.cell{aspect-ratio:1;border-radius:14px;background:#1b2048;border:2px solid #2c3370;cursor:pointer}
+.cell.lit{background:#ffd166;border-color:#fff}
+.cell.right{background:#4cd7a5}
+.cell.wrong{background:#ff6b81}
+.oddgrid{display:grid;gap:6px;width:100%;max-width:340px;margin:0 auto}
+.oddc{aspect-ratio:1;border-radius:12px;background:#1b2048;border:2px solid #2c3370;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;color:#fff;padding:0}
+.oddc.ok{background:#1f7a57}.oddc.bad{background:#8a2c3b}
+.fb{min-height:24px;text-align:center;font-size:16px;margin-top:8px}
+.big{font-size:64px;font-weight:900;text-align:center;color:#ffd166;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:15px}
+.meter{flex:1;margin:0 10px;height:10px;background:#1b2048;border-radius:8px;overflow:hidden}
+.meter>i{display:block;height:100%;background:linear-gradient(90deg,#4cd7a5,#ffd166)}
+.note{font-size:12px;color:#8089bd;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+"use strict";
+/* ---------- helpers ---------- */
+var $app=document.getElementById('app');
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rnd=Math.random;
+function ri(a,b){return a+Math.floor(rnd()*(b-a+1))}
+function pick(a){return a[Math.floor(rnd()*a.length)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+var AR='٠١٢٣٤٥٦٧٨٩';
+function nTxt(n){return String(n)} /* digits kept western inside puzzles for clarity */
+
+/* ---------- storage (safe) ---------- */
+var mem={};
+function sget(k,d){try{var v=localStorage.getItem('bp_'+k);return v?JSON.parse(v):d}catch(e){return mem[k]!==undefined?mem[k]:d}}
+function sset(k,v){try{localStorage.setItem('bp_'+k,JSON.stringify(v))}catch(e){mem[k]=v}}
+var profile=sget('profile',{xp:0,best:0,tests:0,streak:0,lastDay:'',history:[],sound:true,skills:{}});
+var seen=sget('seen',{}); /* signature -> 1, persisted so questions don't repeat across sessions */
+function saveProfile(){sset('profile',profile)}
+function seenCount(){return Object.keys(seen).length}
+function markSeen(sig){seen[sig]=1;var k=Object.keys(seen);if(k.length>4000){for(var i=0;i<1000;i++)delete seen[k[i]]}sset('seen',seen)}
+
+/* ---------- sound ---------- */
+var actx=null;
+function beep(f,d,t){if(!profile.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.type=t||'sine';g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function good(){beep(660,.1);setTimeout(function(){beep(880,.12)},90);try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+function badS(){beep(180,.25,'sawtooth');try{navigator.vibrate&&navigator.vibrate([40,30,40])}catch(e){}}
+
+/* ---------- skills ---------- */
+var SKILLS={
+ logic:{name:'المنطق',emoji:'🧩',desc:'كمّل السلسلة'},
+ memory:{name:'الذاكرة',emoji:'🧠',desc:'افتكر الترتيب'},
+ speed:{name:'السرعة',emoji:'⚡',desc:'حساب سريع'},
+ focus:{name:'التركيز',emoji:'🎯',desc:'لون الكلمة مش معناها'},
+ observe:{name:'الملاحظة',emoji:'👁️',desc:'اتشاف المختلف'},
+ oddnum:{name:'الرقم الغريب',emoji:'🔢',desc:'مين اللي مش زيهم'},
+ compare:{name:'المقارنة',emoji:'⚖️',desc:'مين الأكبر'},
+ count:{name:'العد',emoji:'🔍',desc:'عد بسرعة'}
+};
+var HOW={logic:'فيه سلسلة أرقام ليها قاعدة. اكتشف القاعدة واختار الرقم الجاي.',memory:'هتشوف مربعات بتنور بترتيب. افتكر الترتيب وبعدين دوس عليهم بنفس الترتيب.',speed:'عملية حسابية سريعة. اختار الناتج الصح قبل ما الوقت يخلص.',focus:'هتشوف اسم لون مكتوب بلون تاني. اختار لون الحبر، مش معنى الكلمة.',observe:'شبكة أشكال شبه بعض وواحد بس مختلف. دوس عليه.',oddnum:'أربع أرقام، تلاتة ليهم نفس الصفة وواحد لأ. اختار الغريب.',compare:'تعبيرين حسابيين. اختار الأكبر في القيمة.',count:'هتشوف شكل متكرر وسط أشكال تانية. عُد الشكل المطلوب واختار العدد.'};
+var ORDER=['logic','memory','speed','focus','observe','oddnum','compare','count'];
+
+/* ---------- question generators; each returns {sig,type,...} ---------- */
+function distract(ans,spread,count){
+ var s={};s[ans]=1;var out=[ans],tries=0;
+ while(out.length<count&&tries++<200){var c=ans+ri(-spread,spread)*(rnd()<.5?1:1);if(!s[c]&&c>-1000){s[c]=1;out.push(c)}}
+ var c2=ans+1;while(out.length<count){if(!s[c2]){s[c2]=1;out.push(c2)}c2++}
+ return out;
+}
+function genSeries(level){
+ var kinds=level<=1?['ar']:level==2?['ar','geo','sq']:level==3?['ar','geo','sq','alt','fib']:['geo','sq','alt','fib','grow','mixed'];
+ var k=pick(kinds),a,s,seq=[],hint='';
+ var n=level<=2?5:6;
+ if(k=='ar'){a=ri(1,30);s=ri(2,level<3?9:15)*(rnd()<.25?-1:1);if(s<0)a+=ri(30,60);for(var i=0;i<n+1;i++)seq.push(a+s*i)}
+ else if(k=='geo'){a=ri(1,5);s=pick(level<4?[2,3]:[2,3,4]);for(i=0;i<n+1;i++)seq.push(a*Math.pow(s,i));}
+ else if(k=='sq'){a=ri(1,4);s=ri(0,6);for(i=0;i<n+1;i++)seq.push((i+a)*(i+a)+s)}
+ else if(k=='alt'){var a1=ri(1,20),s1=ri(2,6),a2=ri(30,60),s2=ri(2,6);for(i=0;i<n+1;i++)seq.push(i%2==0?a1+s1*(i/2):a2-s2*((i-1)/2))}
+ else if(k=='fib'){var x=ri(1,5),y=ri(1,6);seq=[x,y];while(seq.length<n+1)seq.push(seq[seq.length-1]+seq[seq.length-2])}
+ else if(k=='grow'){a=ri(1,10);s=ri(1,3);var d=s;var v=a;seq=[v];for(i=0;i<n;i++){v+=d;d+=ri(1,2)==1?1:1;seq.push(v)}}
+ else{a=ri(2,6);s=ri(1,5);seq=[a];for(i=0;i<n;i++){seq.push(i%2==0?seq[seq.length-1]*2:seq[seq.length-1]+s)}}
+ var ans=seq.pop();
+ var opts=shuffle(distract(ans,Math.max(3,Math.round(Math.abs(ans)*.2)),4));
+ var exps={ar:'كل رقم بيزيد (أو بينقص) بنفس المقدار',geo:'كل رقم هو اللي قبله مضروب في نفس العدد',sq:'الأرقام مربعات متتالية زائد رقم ثابت',alt:'سلسلتين متداخلين: الأماكن الفردية بتزيد والزوجية بتنقص (أو العكس)',fib:'كل رقم هو مجموع الرقمين اللي قبله',grow:'الفرق بين الأرقام بيزيد واحد كل مرة',mixed:'بالتبادل: ضرب في 2 ثم جمع رقم ثابت'};
+ return{exp:exps[k],sig:'L:'+seq.join(',')+'>'+ans,type:'opts',title:'إيه الرقم الجاي في السلسلة؟',main:seq.join(' ، ')+' ، ؟',opts:opts.map(String),correct:String(ans),time:level<=2?25:level==3?30:35};
+}
+function genSpeed(level){
+ var a,b,c,expr,ans;
+ var t=ri(1,level<2?2:level<3?3:4);
+ if(level<=1){if(t==1){a=ri(3,30);b=ri(3,30);expr=a+' + '+b;ans=a+b}else{a=ri(20,60);b=ri(2,19);expr=a+' − '+b;ans=a-b}}
+ else if(level==2){if(t==1){a=ri(12,60);b=ri(12,60);expr=a+' + '+b;ans=a+b}else if(t==2){a=ri(3,12);b=ri(3,12);expr=a+' × '+b;ans=a*b}else{a=ri(40,99);b=ri(11,39);expr=a+' − '+b;ans=a-b}}
+ else if(level==3){if(t==1){a=ri(6,15);b=ri(6,15);expr=a+' × '+b;ans=a*b}else if(t==2){b=ri(3,12);ans=ri(3,15);a=b*ans;expr=a+' ÷ '+b}else if(t==3){a=ri(5,12);b=ri(5,12);c=ri(10,40);expr=a+' × '+b+' + '+c;ans=a*b+c}else{a=ri(100,400);b=ri(50,300);expr=a+' + '+b;ans=a+b}}
+ else{if(t<=2){a=ri(11,25);b=ri(6,19);c=ri(10,60);expr=a+' × '+b+' − '+c;ans=a*b-c}else if(t==3){a=ri(12,30);b=ri(12,30);expr=a+' × '+b;ans=a*b}else{b=ri(6,15);ans=ri(10,40);a=b*ans;c=ri(5,50);expr=a+' ÷ '+b+' + '+c;ans=ans+c}}
+ var opts=shuffle(distract(ans,Math.max(3,Math.round(Math.abs(ans)*.12)),4));
+ return{sig:'S:'+expr,type:'opts',title:'احسب بسرعة',main:expr+' = ؟',opts:opts.map(String),correct:String(ans),time:level<=2?8:level==3?10:12};
+}
+var COLORS=[{n:'أحمر',c:'#ff4d6d'},{n:'أزرق',c:'#3aa0ff'},{n:'أخضر',c:'#2ee59d'},{n:'أصفر',c:'#ffd23f'},{n:'بنفسجي',c:'#b57bff'},{n:'برتقالي',c:'#ff9f43'}];
+function genFocus(level){
+ var nc=level<=1?3:level==2?4:level==3?5:6;
+ var set=COLORS.slice(0,nc);
+ var w=pick(set),ink=pick(set);
+ if(level>=2){var tries=0;while(w===ink&&tries++<20)ink=pick(set)}
+ else if(rnd()<.5)ink=w;
+ /* level 1 sometimes congruent; harder levels always conflict */
+ return{sig:'F:'+w.n+'/'+ink.n,type:'color',title:'اختار لون الحبر (مش معنى الكلمة)',word:w.n,ink:ink.c,opts:shuffle(set.map(function(x){return x.n})),correct:ink.n,colorsMap:set,time:level<=2?6:level==3?5:4};
+}
+var EMO=[['🍎','🍏'],['😀','😃'],['🐶','🐕'],['🌕','🌝'],['⭐','🌟'],['🔷','🔹'],['🟦','🟪'],['🔴','🟠'],['🐱','🐈'],['❤️','🧡'],['🟢','🟩'],['⚽','🏀'],['☀️','🌞'],['🕐','🕑'],['🔺','🔻'],['😊','🙂']];
+function genObserve(level){
+ var size=level<=1?3:level==2?4:level==3?5:6,tot=size*size;
+ var pr=pick(EMO);if(rnd()<.5)pr=[pr[1],pr[0]];
+ var pos=ri(0,tot-1);
+ return{sig:'O:'+pr[0]+pr[1]+size+':'+pos+':'+Math.floor(rnd()*1e6),type:'odd',title:'دوس على الشكل المختلف',size:size,base:pr[0],odd:pr[1],pos:pos,time:level<=2?12:level==3?14:16};
+}
+
+function isPrime(n){if(n<2)return false;for(var i=2;i*i<=n;i++)if(n%i==0)return false;return true}
+function genOddnum(level){
+ var rule=pick(level<=1?['even','mult']:level<=3?['even','mult','sq','prime']:['mult','sq','prime','digsum']);
+ var good=[],bad,k=ri(3,9);
+ function isGood(n){return rule=='even'?n%2==0:rule=='mult'?n%k==0:rule=='sq'?Math.sqrt(n)%1==0:rule=='prime'?isPrime(n):(String(n).split('').reduce(function(a,b){return a+ +b},0)%3==0)}
+ var hi=level<=2?40:level<=4?100:200,t=0;
+ while(good.length<3&&t++<500){var n=ri(2,hi);if(isGood(n)&&good.indexOf(n)<0)good.push(n)}
+ t=0;do{bad=ri(2,hi);t++}while((isGood(bad)||good.indexOf(bad)>=0)&&t<500);
+ if(good.length<3)return genOddnum(level);
+ var all=shuffle(good.concat([bad]));
+ var title={even:'تلاتة أرقام زوجية وواحد لأ',mult:'تلاتة من مضاعفات '+k+' وواحد لأ',sq:'تلاتة مربعات كاملة وواحد لأ',prime:'تلاتة أرقام أولية وواحد لأ',digsum:'تلاتة مجموع أرقامهم يتقسم على 3 وواحد لأ'}[rule];
+ return{sig:'N:'+all.slice().sort(function(a,b){return a-b}).join(',')+rule+k,type:'opts',title:'اختار الرقم الغريب ('+title+')',main:'؟',opts:all.map(String),correct:String(bad),time:level<=2?15:level<=4?20:25};
+}
+function genCompare(level){
+ var a,b,ea,eb,va,vb,t=0;
+ do{
+  if(level<=2){a=ri(2,12);b=ri(2,12);var c=ri(5,40),d=ri(5,40);ea=a+' × '+b;va=a*b;eb=c+' + '+d;vb=c+d}
+  else{var n1=ri(1,9),d1=ri(n1+1,12),n2=ri(1,9),d2=ri(n2+1,12);if(level>=4&&rnd()<.5){ea=n1+'/'+d1;va=n1/d1;eb=n2+'/'+d2;vb=n2/d2}else{a=ri(11,30);b=ri(3,9);var c2=ri(11,30),d3=ri(3,9);ea=a+' × '+b;va=a*b;eb=c2+' × '+d3;vb=c2*d3}}
+  t++}while((va===vb||Math.abs(va-vb)/Math.max(va,vb)>(level<=2?.9:.25)&&t<100)&&t<200);
+ if(va===vb)return genCompare(level);
+ var o=rnd()<.5?[ea,eb]:[eb,ea];
+ return{sig:'C:'+ea+'|'+eb,type:'opts',title:'مين الأكبر؟',main:'؟',opts:o,correct:va>vb?ea:eb,time:level<=2?7:level<=4?9:11};
+}
+var CNT=['🍎','⭐','🐟','🌸','🚗','🎈','🐱','🔔'];
+function genCount(level){
+ var tg=pick(CNT),oth=shuffle(CNT.filter(function(x){return x!==tg})).slice(0,level<=2?1:2);
+ var total=level+5+ri(0,3),n=ri(2,Math.min(level+4,total-1)),arr=[];
+ for(var i=0;i<total;i++)arr.push(i<n?tg:pick(oth));
+ arr=shuffle(arr);
+ var opts=shuffle(distract(n,2,4));
+ return{sig:'K:'+arr.join('')+n,type:'opts',title:'كام '+tg+' في الصورة؟',main:arr.join(' '),opts:opts.map(String),correct:String(n),time:level<=2?10:level<=4?12:14};
+}
+var GEN={logic:genSeries,speed:genSpeed,focus:genFocus,observe:genObserve,oddnum:genOddnum,compare:genCompare,count:genCount};
+function genUnique(skill,level){
+ var q,tries=0;
+ do{q=GEN[skill](level);tries++}while((seen[q.sig]||(G&&G.sigs&&G.sigs[q.sig]))&&tries<60);
+ if(G&&G.sigs)G.sigs[q.sig]=1;
+ markSeen(q.sig);
+ q.skill=skill;q.level=level;
+ return q;
+}
+
+/* ---------- game state ---------- */
+var G=null; /* current session */
+var timerId=null,advId=null,showId=[];
+function clearTimers(){clearInterval(timerId);clearTimeout(advId);showId.forEach(clearTimeout);showId=[];timerId=null;advId=null}
+function newSession(mode,skill,plan){
+ clearTimers();
+ G={mode:mode,skill:skill,plan:plan,idx:0,sigs:{},results:[],level:mode=='test'?2:1,streakOK:0,score:0,qid:0,cur:null,locked:false,startedAt:Date.now(),combo:0,bestCombo:0};
+ G.untimed=!!profile.untimed;
+ intro();
+}
+function intro(){
+ var h='<div class="top"><button class="chip" data-act="home" style="border:0;font-family:inherit">رجوع</button></div>';
+ var title=G.mode=='test'?'اختبار براين الكامل':G.mode=='daily'?'تحدي اليوم':SKILLS[G.skill].emoji+' '+SKILLS[G.skill].name;
+ h+='<h1 style="margin-top:20px">'+title+'</h1>';
+ var kinds=G.mode=='train'?[G.skill]:Object.keys(SKILLS);
+ h+='<div class="qbox" style="text-align:right;align-items:stretch;min-height:0">'+kinds.map(function(k){return '<div class="row" style="justify-content:flex-start;gap:8px"><span>'+SKILLS[k].emoji+'</span><span style="font-size:15px">'+HOW[k]+'</span></div>'}).join('')+'</div>';
+ h+='<div class="sub" style="text-align:center">'+(G.mode=='train'?'عشرة أسئلة، والصعوبة بتتغير حسب مستواك.':'الصعوبة بتتغير حسب أدائك. غلطة واحدة بتنزل المستوى، وإجابتين صح ورا بعض بيطلعوه.')+'</div>';
+ h+='<button class="btn sec" data-act="untimed">'+(G.untimed?'✅ تدريب بدون مؤقت (شغال)':'⏱️ المؤقت شغال - دوس لتدريب بدون مؤقت')+'</button>';
+ h+='<button class="btn" data-act="go">يلا نبدأ</button>';
+ $app.innerHTML=h;
+}
+var TEST_PLAN=['logic','focus','speed','observe','memory','oddnum','compare','count','logic','memory','speed','focus','oddnum','observe','memory','compare','count','logic','speed','memory'];
+var TRAIN_LEN=10;
+var DAILY=false;
+
+function nextQuestion(){
+ clearTimers();
+ var total=G.plan.length;
+ if(G.idx>=total){return finish()}
+ var skill=G.plan[G.idx];
+ G.qid++;G.locked=false;
+ if(skill=='memory'){G.cur=genMemory(G.level);G.cur.skill='memory';G.cur.level=G.level;G.cur.qid=G.qid;renderMemory();return}
+ var q=genUnique(skill,G.level);q.qid=G.qid;G.cur=q;
+ G.cur.started=Date.now();
+ renderQuestion();
+ startTimer(q.time);
+}
+function header(){
+ var total=G.plan.length;
+ return '<div class="top"><button class="chip" data-act="quit" style="border:0;font-family:inherit">✖ خروج</button><span class="chip">سؤال '+(G.idx+1)+' / '+total+'</span><span class="chip">مستوى '+G.level+'</span><span class="chip">⭐ '+G.score+'</span></div>';
+}
+function renderQuestion(){
+ var q=G.cur,h=header()+'<div class="bar"><i id="tb" style="width:100%"></i></div>';
+ h+='<div class="qbox" data-qid="'+q.qid+'"><div class="qtitle">'+SKILLS[q.skill].emoji+' '+SKILLS[q.skill].name+' - '+esc(q.title)+'</div>';
+ if(q.type=='opts'){h+='<div class="qmain" style="'+(q.skill=='count'?'font-size:34px;line-height:1.5;direction:rtl':'')+'">'+esc(q.main)+'</div></div><div class="opts">'+q.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'">'+esc(o)+'</button>'}).join('')+'</div>'}
+ else if(q.type=='color'){
+  h+='<div class="qmain" style="color:'+q.ink+';direction:rtl;font-size:44px">'+esc(q.word)+'</div></div><div class="opts">'+q.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'" style="font-size:20px">'+esc(o)+'</button>'}).join('')+'</div>'}
+ else if(q.type=='odd'){
+  var cells='';for(var i=0;i<q.size*q.size;i++)cells+='<button class="oddc" data-i="'+i+'" style="font-size:'+(q.size>4?20:26)+'px">'+(i==q.pos?q.odd:q.base)+'</button>';
+  h+='</div><div class="oddgrid" style="grid-template-columns:repeat('+q.size+',1fr)">'+cells+'</div>'}
+ h+='<div class="fb" id="fb"></div>';
+ $app.innerHTML=h;
+}
+function startTimer(sec){
+ if(G.untimed){var b=document.getElementById('tb');if(b)b.parentNode.style.visibility='hidden';return}
+ var t0=Date.now(),qid=G.cur.qid;
+ timerId=setInterval(function(){
+  if(!G||G.cur.qid!==qid){return}
+  var left=sec*1000-(Date.now()-t0),el=document.getElementById('tb');
+  if(el)el.style.width=clamp(left/(sec*1000)*100,0,100)+'%';
+  if(left<=0){clearInterval(timerId);answer(-1,qid,true)}
+ },100);
+}
+/* the single place where an answer is accepted. qid guards against stale events. */
+function answer(i,qid,timeout){
+ if(!G||!G.cur||G.cur.qid!==qid||G.locked)return false;
+ var q=G.cur,ok=false;
+ if(q.type=='opts'||q.type=='color'){ok=!timeout&&q.opts[i]===q.correct}
+ else if(q.type=='odd'){ok=!timeout&&i===q.pos}
+ G.locked=true;clearInterval(timerId);
+ var took=(Date.now()-q.started)/1000;
+ var pts=0;if(ok){pts=10*q.level+Math.max(0,Math.round((q.time-took)/q.time*5));G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);if(G.combo>=3)pts+=G.combo}else G.combo=0;
+ G.score+=pts;
+ G.results.push({skill:q.skill,level:q.level,ok:ok,t:took,sig:q.sig,main:q.main||q.word||'',title:q.title,correct:q.type=='odd'?'الشكل '+q.odd+' (رقم '+(q.pos+1)+')':q.correct,chosen:timeout?'الوقت خلص':(q.type=='odd'?'مكان تاني':q.opts[i]),exp:q.exp||''});
+ /* adaptive difficulty */
+ if(ok){G.streakOK++;if(G.streakOK>=2&&G.level<5){G.level++;G.streakOK=0}}else{G.streakOK=0;if(G.level>1)G.level--}
+ /* visuals */
+ var sel=document.querySelectorAll('[data-i]');
+ sel.forEach(function(b){var bi=+b.getAttribute('data-i');
+  if(q.type=='odd'){if(bi===q.pos)b.classList.add('ok');else if(bi===i)b.classList.add('bad')}
+  else{if(q.opts[bi]===q.correct)b.classList.add('ok');else if(bi===i)b.classList.add('bad');else b.classList.add('dim')}
+ });
+ var fb=document.getElementById('fb');
+ if(fb)fb.innerHTML=timeout?'⏰ الوقت خلص':ok?'✅ برافو +'+pts+(G.combo>=3?' 🔥 x'+G.combo:''):'❌ غلط - الصح: '+(q.type=='odd'?'الشكل المختلف':q.correct);
+ ok?good():badS();
+ G.idx++;
+ advId=setTimeout(nextQuestion,ok?650:1000);
+ return true;
+}
+
+/* ---------- memory game (round-based) ---------- */
+function genMemory(level){
+ var grid=level<=2?3:4,len=level+2,seq=[],last=-1;
+ for(var i=0;i<len;i++){var c;do{c=ri(0,grid*grid-1)}while(c===last);seq.push(c);last=c}
+ var sig='M:'+grid+':'+seq.join('');
+ if(G&&G.sigs&&G.sigs[sig]&&len>2){return genMemory(level)}
+ if(G&&G.sigs)G.sigs[sig]=1;
+ return{sig:sig,grid:grid,seq:seq,phase:'show',pos:0,type:'mem'};
+}
+function renderMemory(){
+ var q=G.cur,h=header()+'<div class="bar"><i style="width:100%;animation:none"></i></div>';
+ h+='<div class="qbox"><div class="qtitle">🧠 الذاكرة</div><div class="qmain" id="mmsg" style="font-size:22px;direction:rtl">إتفرج كويس على الترتيب...</div></div>';
+ var cells='';for(var i=0;i<q.grid*q.grid;i++)cells+='<button class="cell" data-c="'+i+'"></button>';
+ h+='<div class="mem" style="grid-template-columns:repeat('+q.grid+',1fr)">'+cells+'</div><div class="fb" id="fb"></div>';
+ $app.innerHTML=h;
+ var qid=q.qid;
+ q.phase='show';
+ q.seq.forEach(function(c,k){
+  showId.push(setTimeout(function(){if(!G||G.cur.qid!==qid)return;var el=$app.querySelector('[data-c="'+c+'"]');if(el){el.classList.add('lit');beep(400+c*40,.12)}},700+k*750));
+  showId.push(setTimeout(function(){var el=$app.querySelector('[data-c="'+c+'"]');if(el)el.classList.remove('lit')},700+k*750+450));
+ });
+ showId.push(setTimeout(function(){if(!G||G.cur.qid!==qid)return;q.phase='input';q.started=Date.now();var m=document.getElementById('mmsg');if(m)m.textContent='دورك! دوس بنفس الترتيب';},700+q.seq.length*750+100));
+}
+function memTap(c){
+ var q=G&&G.cur;if(!q||q.type!=='mem'||q.phase!=='input')return;
+ var el=$app.querySelector('[data-c="'+c+'"]');
+ if(c===q.seq[q.pos]){
+  q.pos++;el&&el.classList.add('right');beep(500+c*40,.1);
+  if(q.pos>=q.seq.length){q.phase='done';memEnd(true)}
+ }else{
+  q.phase='done';el&&el.classList.add('wrong');memEnd(false);
+ }
+}
+function memEnd(ok){
+ var q=G.cur;G.locked=true;
+ var took=(Date.now()-q.started)/1000;
+ var pts=ok?10*q.level+q.seq.length:0;if(ok){G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo)}else G.combo=0;
+ G.score+=pts;
+ G.results.push({skill:'memory',level:q.level,ok:ok,t:took,sig:q.sig});
+ if(ok){G.streakOK++;if(G.streakOK>=2&&G.level<5){G.level++;G.streakOK=0}}else{G.streakOK=0;if(G.level>1)G.level--}
+ var fb=document.getElementById('fb');if(fb)fb.innerHTML=ok?'✅ ذاكرة حديد +'+pts:'❌ الترتيب غلط';
+ ok?good():badS();
+ G.idx++;advId=setTimeout(nextQuestion,ok?800:1200);
+}
+
+/* ---------- results ---------- */
+function skillScore(rs){
+ if(!rs.length)return null;
+ var ok=rs.filter(function(r){return r.ok}),acc=ok.length/rs.length;
+ var maxL=ok.length?Math.max.apply(null,ok.map(function(r){return r.level})):0;
+ var avgT=ok.length?ok.reduce(function(s,r){return s+r.t},0)/ok.length:0;
+ var sp=ok.length?clamp(1-avgT/10,0,1):0;
+ return Math.round(100*(0.55*acc+0.35*clamp(maxL/5,0,1)+0.10*sp));
+}
+function finish(){
+ clearTimers();
+ var by={};G.results.forEach(function(r){(by[r.skill]=by[r.skill]||[]).push(r)});
+ var sc={},sum=0,n=0;
+ Object.keys(by).forEach(function(k){sc[k]=skillScore(by[k]);sum+=sc[k];n++;var p=profile.skills[k]||0;if(sc[k]>p)profile.skills[k]=sc[k]});
+ var avg=n?sum/n:0;
+ var iq=Math.round(75+avg*0.6);
+ var oks=G.results.filter(function(r){return r.ok}).length;
+ var xp=G.score;profile.xp+=xp;
+ var t=today();if(profile.lastDay!==t){var y=new Date();y.setDate(y.getDate()-1);var yd=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();profile.streak=(profile.lastDay===yd)?profile.streak+1:1;profile.lastDay=t}
+ if(G.mode=='test'){profile.tests++;profile.best=Math.max(profile.best,iq);profile.history.push({d:t,iq:iq});profile.history=profile.history.slice(-30)}
+ saveProfile();
+ var h='<div class="top"><span class="chip">النتيجة</span><span class="chip">⭐ '+G.score+'</span></div>';
+ if(G.mode=='test'){
+  h+='<div class="sub" style="text-align:center;margin-top:14px">درجة براين بتاعتك (تقدير للتسلية)</div><div class="big" id="iq">'+iq+'</div><div class="sub" style="text-align:center">'+(iq>=120?'ممتاز 🔥':iq>=105?'فوق المتوسط 👏':iq>=90?'كويس جدا 👍':'كمّل تدريب وهتتحسن 💪')+'</div>';
+ }else{
+  h+='<div class="big" style="direction:ltr">'+oks+' / '+G.results.length+'</div><div class="sub" style="text-align:center">إجابات صح في '+(G.skill?SKILLS[G.skill].name:'تحدي اليوم')+'</div>';
+ }
+ Object.keys(sc).forEach(function(k){h+='<div class="row"><span>'+SKILLS[k].emoji+' '+SKILLS[k].name+'</span><div class="meter"><i style="width:'+sc[k]+'%"></i></div><b>'+sc[k]+'</b></div>'});
+ h+='<div class="row"><span>🔥 أطول سلسلة صح</span><b>'+G.bestCombo+'</b></div>';
+ var weak=Object.keys(sc).sort(function(a,b){return sc[a]-sc[b]})[0];
+ if(weak&&n>1)h+='<div class="row" style="color:#ffd166">💡 أضعف نقطة: '+SKILLS[weak].name+' - دربها شوية</div>';
+ var wrong=G.results.filter(function(r){return !r.ok&&r.title});
+ if(wrong.length){h+='<div class="sub" style="margin-top:12px">راجع أخطاءك:</div>'+wrong.slice(0,8).map(function(r){return '<div class="qbox" style="min-height:0;text-align:right;align-items:stretch;padding:10px;margin:6px 0"><div style="font-size:13px;color:#9aa3d6">'+esc(r.title)+'</div><div style="direction:ltr;text-align:center;font-weight:700">'+esc(r.main)+'</div><div style="font-size:14px">اخترت: <b>'+esc(r.chosen)+'</b> - الصح: <b style="color:#4cd7a5">'+esc(r.correct)+'</b></div>'+(r.exp?'<div style="font-size:13px;color:#ffd166">💡 '+esc(r.exp)+'</div>':'')+'</div>'}).join('')}
+ h+='<button class="btn" data-act="again">العب تاني</button><button class="btn sec" data-act="home">الرئيسية</button>';
+ h+='<div class="note">الدرجة دي للتسلية والتدريب بس. مش اختبار IQ رسمي ولا تشخيص. السرعة والتعب والمؤقت بيأثروا عليها.</div>';
+ $app.innerHTML=h;
+ G.finished={iq:iq,scores:sc};
+ window.__lastResult=G.finished;
+}
+
+/* ---------- home ---------- */
+function home(){
+ clearTimers();
+ var h='<div class="top"><span class="chip">🔥 '+profile.streak+' يوم متتالي</span><span class="chip">⭐ '+profile.xp+' XP</span><button class="chip" data-act="big" style="border:0;font-family:inherit">'+(profile.big?'A-':'A+')+'</button><button class="chip" data-act="snd" style="border:0;font-family:inherit">'+(profile.sound?'🔊':'🔇')+'</button></div>';
+ h+='<h1>🧠 براين برو</h1><div class="sub">قيس ذكاءك وتركيزك وذاكرتك في دقايق</div>';
+ h+='<button class="btn" data-act="test">ابدأ اختبار الذكاء الكامل (20 سؤال)</button>';
+ h+='<button class="btn sec" data-act="daily">🎁 تحدي اليوم (نفس الأسئلة للكل)</button>';
+ h+='<div class="sub" style="margin-top:10px">أو دَرّب مهارة واحدة:</div><div class="grid2">';
+ ORDER.forEach(function(k){h+='<button class="card" data-act="train" data-k="'+k+'"><span class="e">'+SKILLS[k].emoji+'</span>'+SKILLS[k].name+'<small>'+SKILLS[k].desc+(profile.skills[k]?' - أحسن نتيجة '+profile.skills[k]:'')+'</small></button>'});
+ h+='</div>';
+ if(profile.best)h+='<div class="row" style="margin-top:14px"><span>أعلى تقدير:</span><b>'+profile.best+'</b><span>عدد الاختبارات:</span><b>'+profile.tests+'</b></div>';
+ h+='<div class="note">كل سؤال بيظهر مرة واحدة بس، ومش بيتكرر عليك.</div>';
+ $app.innerHTML=h;G=null;
+}
+function dailyStart(){
+ var seed=hashStr('bp-'+today());var old=rnd;rnd=mulberry(seed);
+ var plan=['logic','focus','speed','memory','observe','oddnum','compare','count','logic','memory'];
+ /* pre-generate with fixed seed, no persistence-based filtering so everyone gets the same set */
+ var qs=[];var s={};
+ plan.forEach(function(k,i){var lv=1+Math.floor(i/2);lv=Math.min(lv,4);var q;
+  if(k=='memory'){q={type:'mem'};}else{var t=0;do{q=GEN[k](lv);t++}while(s[q.sig]&&t<60);s[q.sig]=1;q.skill=k;q.level=lv}
+  qs.push(q)});
+ rnd=old;
+ newSession('daily',null,plan);
+ G.fixed=qs;
+ /* daily: fixed question list, still no repeats within it; override nextQuestion source */
+ G.level=1;
+}
+function dailyNext(){
+ clearTimers();
+ if(G.idx>=G.plan.length)return finish();
+ var q=G.fixed[G.idx];G.qid++;G.locked=false;
+ if(q.type=='mem'){G.cur=genMemory(Math.max(1,Math.min(G.level,3)));G.cur.skill='memory';G.cur.level=G.level;G.cur.qid=G.qid;renderMemory();return}
+ q=JSON.parse(JSON.stringify(q));q.qid=G.qid;q.started=Date.now();G.cur=q;renderQuestion();startTimer(q.time);
+}
+
+/* ---------- event delegation: one handler, click only ---------- */
+$app.addEventListener('click',function(e){
+ var t=e.target.closest('[data-act],[data-i],[data-c]');if(!t)return;
+ var act=t.getAttribute('data-act');
+ if(act){
+  if(act=='test'){newSession('test',null,TEST_PLAN)}
+  else if(act=='daily'){dailyStart()}
+  else if(act=='train'){var k=t.getAttribute('data-k');newSession('train',k,Array(TRAIN_LEN).fill(k))}
+  else if(act=='home'||act=='quit'){home()}
+  else if(act=='again'){var m=G.mode,k2=G.skill;if(m=='test')newSession('test',null,TEST_PLAN);else if(m=='train')newSession('train',k2,Array(TRAIN_LEN).fill(k2));else dailyStart()}
+  else if(act=='go'){nextQuestion()}
+  else if(act=='untimed'){profile.untimed=!profile.untimed;saveProfile();G.untimed=profile.untimed;intro()}
+  else if(act=='big'){profile.big=!profile.big;saveProfile();document.getElementById('app').style.fontSize=profile.big?'120%':'';home()}
+  else if(act=='snd'){profile.sound=!profile.sound;saveProfile();home()}
+  return;
+ }
+ if(!G||!G.cur)return;
+ if(t.hasAttribute('data-c')){memTap(+t.getAttribute('data-c'));return}
+ if(t.hasAttribute('data-i')){answer(+t.getAttribute('data-i'),G.cur.qid,false)}
+});
+/* override next for daily */
+var _next=nextQuestion;
+nextQuestion=function(){if(G&&G.mode=='daily'){if(!G.fixed)return;return dailyNext();}return _next()};
+window.__bp={get G(){return G},seen:function(){return seenCount()},genUnique:genUnique,GEN:GEN,genMemory:genMemory,reset:function(){seen={};sset('seen',{})},home:home};
+if(profile.big)$app.style.fontSize='120%';
+home();
+})();
+</script>
+</body>
+</html>
