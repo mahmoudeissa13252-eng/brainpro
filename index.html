@@ -50,7 +50,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 .trailgrid .tile{min-height:74px;font-size:24px}
 </style>
 </head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6.1</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6.2</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -64,7 +64,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 <section class="page" id="quiz"><div class="sectitle"><h3>📚 اختبر معلوماتك</h3></div><div class="panel"><p class="subtle">أسئلة عامة في العلوم والجغرافيا والتاريخ واللغة والتكنولوجيا. نتجنب إعادة الأسئلة الأخيرة، والاختيارات تتبدل.</p><button class="primary" onclick="startTrivia()">ابدأ مسابقة المعلومات</button></div><div class="sectitle"><h3>🧠 اختبارات المهارات</h3></div><div class="grid" id="skilltests"></div></section>
 <section class="page" id="progress"><div class="sectitle"><h3>📈 سجل تطورك</h3><button class="smallbtn" onclick="resetProgress()">إعادة ضبط</button></div><div class="panel" id="statsreport"></div><div class="sectitle"><h3>المهارات</h3></div><div class="panel" id="skillreport"></div></section>
 <section class="page" id="achievements"><div class="sectitle"><h3>🏆 الإنجازات</h3></div><div class="panel" id="achievementlist"></div></section>
-</main><div class="footer">Brain Pro v6 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
+</main><div class="footer">Brain Pro v6.2 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
@@ -754,7 +754,8 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   if(seenHas(sig)&&RETRY<20&&CURGAME){RETRY++;return startGame(CURGAME,cb)}
   RETRY=0;seenAdd(sig);
   const arr=list.slice().sort(function(){return Math.random()-.5});
-  modal('<h2>'+title+'</h2><p>'+question+'</p><div class="options">'+arr.map(function(x,n){return '<button class="opt" data-q="__Q__" data-pick="'+n+'">'+x+'</button>'}).join('')+'</div>');
+  modal('<h2>'+title+'</h2><p>'+question+'</p><div class="options">'+arr.map(function(x,n){return '<button class="opt" data-q="__Q__" data-pick="'+n+'">'+x+'</button>'}).join('')+'</div><button class="smallbtn" style="margin-top:10px" onclick="window.__skipQ()">تخطي السؤال</button>');
+  window.__skipQ=function(){if(QLOCK)return;closeModal();try{window.__gameNext&&window.__gameNext()}catch(e){}};
   window.__pick=function(n){
    const ok=arr[n]===ans;finish(ok?20:5,skill,ok);
    const ex=ok?'':'<p class="subtle" style="color:#cfe0ff;line-height:1.8">'+((explain&&String(explain).length)?explain:'راجع السؤال وجرب مرة أخرى.')+'</p>';
@@ -1068,7 +1069,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   window.__gameNext=typeof cb==='function'?cb:null;
   var nums=[1,2,3,4,5,6,7,8,9].sort(function(){return Math.random()-.5});
   var next=1,t0=Date.now();
-  var target=state.trailBest?Math.max(14,state.trailBest-2):25;
+  var target=25;
   modal('<h2>🔗 وصل الأرقام بالترتيب</h2><p>اضغط الأرقام من 1 لـ 9 بالترتيب. الهدف أقل من '+target+' ثانية</p><div class="cardsgrid trailgrid">'+nums.map(function(n){return '<button class="tile" data-tr="'+n+'">'+n+'</button>'}).join('')+'</div>');
   document.getElementById('modalbody').addEventListener('click',function(e){
    var b=e.target.closest('[data-tr]');if(!b)return;
@@ -1079,8 +1080,9 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
     var s=Math.max(1,Math.round((Date.now()-t0)/1000));
     var ok=s<=target;
     if(!state.trailBest||s<state.trailBest){state.trailBest=s;try{save()}catch(e){}}
+    var bestTxt=(state.trailBest&&state.trailBest<s)?(' · أحسن وقت ليك: '+state.trailBest+' ثانية'):'';
     finish(ok?20:10,'تركيز',ok);
-    modal('<h2>خلصت في '+s+' ثانية</h2><p class="subtle">الهدف كان أقل من '+target+' ثانية.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    modal('<h2>خلصت في '+s+' ثانية</h2><p class="subtle">الهدف كان أقل من '+target+' ثانية'+bestTxt+'.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
    }
   });
  };
@@ -1119,8 +1121,8 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
 
  /* 7) تقدير الكمية — numerosity without counting */
  window.__NEWGAMES.dots=function(cb){
-  var a=6+Math.floor(Math.random()*7);
-  var b=Math.max(4,a+(Math.random()<.5?1:-1)*(1+Math.floor(Math.random()*2)));
+  var a=7+Math.floor(Math.random()*5);
+  var b=Math.max(5,a+(Math.random()<.5?1:-1)*(2+Math.floor(Math.random()*2)));
   var g1='',g2='';
   for(var i=0;i<a;i++)g1+='🔹';
   for(var j=0;j<b;j++)g2+='🔸';
@@ -1145,7 +1147,9 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   var letters=w.split('');
   var scr=letters.slice().sort(function(){return Math.random()-.5});
   if(scr.join('')===w)scr=letters.slice().reverse();
-  var others=WORDS.filter(function(x){return x!==w}).sort(function(){return Math.random()-.5}).slice(0,3);
+  function ms(t){return t.split('').sort().join('')}
+  var key=ms(w);
+  var others=WORDS.filter(function(x){return x!==w&&ms(x)!==key}).sort(function(){return Math.random()-.5}).slice(0,3);
   pickGame('🔀 كوّن الكلمة','الحروف: '+scr.join(' ')+'<br>كلمة واحدة بس تطلع من الحروف دي:',[w].concat(others),w,cb,'لغة',null,'الحروف دي بتكوّن كلمة «'+w+'».');
  };
 
@@ -1169,4 +1173,3 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
 </script>
 
 </body></html>
-<!-- deploy tick 1796221702 -->
