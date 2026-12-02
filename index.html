@@ -45,8 +45,12 @@ body.nomotion *{transition:none!important;animation:none!important}
 .dialog{background:#152540;border:1px solid #44689f}
 .close{background:#2f5390;border:1.5px solid #5d86d8}
 </style>
+<style>
+.trailgrid{grid-template-columns:repeat(3,1fr);max-width:330px}
+.trailgrid .tile{min-height:74px;font-size:24px}
+</style>
 </head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6.1</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -81,7 +85,7 @@ const games=[
 ['shape','📐','دوران الأشكال','مكاني','تخيل دوران الشكل واختر الاتجاه.','shape'],
 ['directions','🧭','الاتجاهات','مكاني','تتبع الحركة وحدد الوجهة.','directions'],
 ['maze','🗺️','المتاهة','مكاني','اختر طريقًا آمنًا للخروج.','maze'],
-['word','📝','ترتيب الحروف','لغة','كوّن الكلمة من حروف مبعثرة.','word'],
+['word','📝','كوّن الكلمة','لغة','كوّن الكلمة من حروف مبعثرة.','word'],
 ['synonym','📖','مرادف الكلمة','لغة','اختبر حصيلتك اللغوية.','synonym'],
 ['opposite','↔️','عكس الكلمة','لغة','اختر المضاد الصحيح.','opposite'],
 ['riddle','🕵️','لغز اليوم','منطق','ألغاز متنوعة بإجابات جديدة.','riddle'],
@@ -94,16 +98,16 @@ const games=[
 ['science','🔬','معلومات علمية','ثقافة','أسئلة مبسطة في العلوم.','science'],
 ['geography','🌏','جغرافيا سريعة','ثقافة','بلدان وعواصم ومعلومات مكانية.','geography'],
 ['creative','💭','تحدي التفكير الإبداعي','إبداع','تحديات مرنة تفتح التفكير خارج المعتاد.','creative'],
-['tilepattern','🔲','تذكر المربعات','ذاكرة بصرية','شوف المربعات المضيئة واضغط عليها بعد ما تختفي.','tilepattern'],
-['revspan','🔁','الأرقام بالعكس','ذاكرة','احفظ رقم واكتبه من الآخر للبداية.','revspan'],
-['coding','🔣','ترميز الرموز','سرعة','طابق كل رمز برقمه من المفتاح بسرعة.','coding'],
-['trail','🔗','توصيل الأرقام','تركيز','اضغط الأرقام بالترتيب قبل ما الوقت يخلص.','trail'],
-['spotchange','👀','كشف التغيير','ذاكرة بصرية','لاحظ المربع اللي اتغير بين الشكلين.','spotchange'],
-['equiv','➗','الكسور المتساوية','رياضيات','اختار الكسر اللي بيساوي الكسر المعطى.','equiv'],
-['dots','⚖️','تقدير الكمية','ملاحظة','اعرف أنهي مجموعة أكتر بدون عد.','dots'],
-['discount','🏷️','حساب الخصم','رياضيات','احسب السعر بعد الخصم زي المحلات.','discount'],
-['anagram','🔀','ترتيب الحروف','لغة','كوّن الكلمة الصح من حروف مبعثرة.','anagram'],
-['timecalc','🕒','حساب الوقت','منطق','احسب الوقت بعد إضافة دقائق.','timecalc']
+['tilepattern','🔲','احفظ أماكن المربعات','ذاكرة بصرية','شوف المربعات المضيئة واضغط عليها بعد ما تختفي.','tilepattern'],
+['revspan','🔁','اكتب الرقم بالعكس','ذاكرة','احفظ رقم واكتبه من الآخر للبداية.','revspan'],
+['coding','🔣','شفرة الرموز','سرعة','طابق كل رمز برقمه من المفتاح بسرعة.','coding'],
+['trail','🔗','وصل الأرقام بالترتيب','تركيز','اضغط الأرقام بالترتيب قبل ما الوقت يخلص.','trail'],
+['spotchange','👀','اكتشف اللي اتغيّر','ذاكرة بصرية','لاحظ المربع اللي اتغير بين الشكلين.','spotchange'],
+['equiv','➗','اختار الكسر المكافئ','رياضيات','اختار الكسر اللي بيساوي الكسر المعطى.','equiv'],
+['dots','⚖️','مين فيهم أكتر؟','ملاحظة','اعرف أنهي مجموعة أكتر بدون عد.','dots'],
+['discount','🏷️','السعر بعد الخصم','رياضيات','احسب السعر بعد الخصم زي المحلات.','discount'],
+['anagram','🔀','كوّن الكلمة','لغة','كوّن الكلمة الصح من حروف مبعثرة.','anagram'],
+['timecalc','🕒','زوّد الدقايق','منطق','احسب الوقت بعد إضافة دقائق.','timecalc']
 ];
 const pool=[
 ['ما الكوكب الأقرب إلى الشمس؟',['الأرض','عطارد','المريخ','زحل'],1,'عطارد هو أقرب كوكب إلى الشمس.','science'],
@@ -1007,12 +1011,12 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   var N=16,k=5,lit=[];
   while(lit.length<k){var r=Math.floor(Math.random()*N);if(lit.indexOf(r)<0)lit.push(r)}
   var cells=[];for(var i=0;i<N;i++)cells.push(i);
-  modal('<h2>🔲 تذكر المربعات</h2><p>احفظ المربعات المضيئة</p><div class="cardsgrid">'+cells.map(function(i){return '<div class="tile" style="'+(lit.indexOf(i)>=0?'background:#5b7cff;border-color:#9db4ff':'')+'"></div>'}).join('')+'</div>');
+  modal('<h2>🔲 احفظ أماكن المربعات</h2><p>احفظ أماكن المربعات المضيئة</p><div class="cardsgrid">'+cells.map(function(i){return '<div class="tile" style="'+(lit.indexOf(i)>=0?'background:#5b7cff;border-color:#9db4ff':'')+'"></div>'}).join('')+'</div>');
   var my=QID;
   setTimeout(function(){
    if(QID!==my)return;
    var picked=[];
-   modal('<h2>🔲 تذكر المربعات</h2><p>اضغط على '+k+' مربعات كانت مضيئة</p><div class="cardsgrid">'+cells.map(function(i){return '<button class="tile" data-tp="'+i+'"></button>'}).join('')+'</div><button class="primary" id="tpdone" style="margin-top:12px">خلصت</button>');
+   modal('<h2>🔲 احفظ أماكن المربعات</h2><p>اضغط على '+k+' مربعات كانت مضيئة. الترتيب مش مهم</p><div class="cardsgrid">'+cells.map(function(i){return '<button class="tile" data-tp="'+i+'"></button>'}).join('')+'</div><button class="primary" id="tpdone" style="margin-top:12px">خلصت</button>');
    var box=document.getElementById('modalbody');
    box.addEventListener('click',function(e){
     var b=e.target.closest('[data-tp]');if(!b)return;
@@ -1039,7 +1043,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   setTimeout(function(){
    if(QID!==my)return;
    var ans=n.split('').reverse().join('');
-   modal('<h2>اكتب الرقم بالعكس</h2><input class="inputanswer" id="rvin" inputmode="numeric" placeholder="من الآخر للبداية"><button class="primary" id="rvgo" style="margin-top:12px">تحقق</button>');
+   modal('<h2>اكتب الرقم بالعكس</h2><p class="subtle">مثال: 4821 بالعكس تبقى 1284</p><input class="inputanswer" id="rvin" inputmode="numeric" dir="ltr" style="direction:ltr;letter-spacing:3px" placeholder="1284"><button class="primary" id="rvgo" style="margin-top:12px">تحقق</button>');
    document.getElementById('rvgo').onclick=function(){
     var v=(document.getElementById('rvin').value||'').trim();
     var ok=v===ans;
@@ -1064,7 +1068,8 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   window.__gameNext=typeof cb==='function'?cb:null;
   var nums=[1,2,3,4,5,6,7,8,9].sort(function(){return Math.random()-.5});
   var next=1,t0=Date.now();
-  modal('<h2>🔗 توصيل الأرقام</h2><p>اضغط الأرقام من 1 لـ 9 بالترتيب</p><div class="cardsgrid">'+nums.map(function(n){return '<button class="tile" data-tr="'+n+'">'+n+'</button>'}).join('')+'</div>');
+  var target=state.trailBest?Math.max(14,state.trailBest-2):25;
+  modal('<h2>🔗 وصل الأرقام بالترتيب</h2><p>اضغط الأرقام من 1 لـ 9 بالترتيب. الهدف أقل من '+target+' ثانية</p><div class="cardsgrid trailgrid">'+nums.map(function(n){return '<button class="tile" data-tr="'+n+'">'+n+'</button>'}).join('')+'</div>');
   document.getElementById('modalbody').addEventListener('click',function(e){
    var b=e.target.closest('[data-tr]');if(!b)return;
    var n=+b.getAttribute('data-tr');
@@ -1072,9 +1077,10 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
    b.style.background='#2f6f5a';b.disabled=true;next++;
    if(next>9){
     var s=Math.max(1,Math.round((Date.now()-t0)/1000));
-    var ok=s<=20;
+    var ok=s<=target;
+    if(!state.trailBest||s<state.trailBest){state.trailBest=s;try{save()}catch(e){}}
     finish(ok?20:10,'تركيز',ok);
-    modal('<h2>خلصت في '+s+' ثانية</h2><p class="subtle">الهدف كان أقل من 20 ثانية.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    modal('<h2>خلصت في '+s+' ثانية</h2><p class="subtle">الهدف كان أقل من '+target+' ثانية.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
    }
   });
  };
@@ -1085,38 +1091,41 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   var N=9,pool=['🔵','🟢','🟡','🟣'];
   var base=[];for(var i=0;i<N;i++)base.push(pool[Math.floor(Math.random()*pool.length)]);
   var k=Math.floor(Math.random()*N),alt=base[k]==='🔵'?'🟢':'🔵';
-  modal('<h2>👀 كشف التغيير</h2><p>احفظ الشكل كويس</p><div class="cardsgrid">'+base.map(function(x){return '<div class="tile">'+x+'</div>'}).join('')+'</div>');
+  modal('<h2>👀 اكتشف اللي اتغيّر</h2><p>احفظ الشكل كويس، وبعد ما تكون جاهز اضغط «جاهز»</p><div class="cardsgrid">'+base.map(function(x){return '<div class="tile">'+x+'</div>'}).join('')+'</div><button class="primary" id="scr" style="margin-top:12px">جاهز</button>');
   var my=QID;
-  setTimeout(function(){
+  document.getElementById('scr').onclick=function(){
    if(QID!==my)return;
    var second=base.slice();second[k]=alt;
-   modal('<h2>👀 كشف التغيير</h2><p>اضغط المربع اللي اتغير</p><div class="cardsgrid">'+second.map(function(x,i){return '<button class="tile" data-sc="'+i+'">'+x+'</button>'}).join('')+'</div>');
+   modal('<h2>👀 اكتشف اللي اتغيّر</h2><p>اضغط المربع اللي اتغير</p><div class="cardsgrid">'+second.map(function(x,i){return '<button class="tile" data-sc="'+i+'">'+x+'</button>'}).join('')+'</div>');
    document.getElementById('modalbody').addEventListener('click',function(e){
     var b=e.target.closest('[data-sc]');if(!b)return;
     var ok=+b.getAttribute('data-sc')===k;
     finish(ok?20:5,'ذاكرة بصرية',ok);
     modal('<h2>'+(ok?'صحيح ✓':'مكان التغيير')+'</h2><p class="subtle">'+(ok?'لقطتها بسرعة.':'التغيير كان في المربع رقم '+(k+1)+' من فوق يمين.')+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
    });
-  },1500);
+  };
  };
 
  /* 6) الكسور المتساوية — fraction equivalence, like Elevate */
  window.__NEWGAMES.equiv=function(cb){
   var d=2+Math.floor(Math.random()*4),m=1+Math.floor(Math.random()*3);
   var ans=(m*2)+'/'+(d*2);
-  var opts=[ans,(m+1)+'/'+d,(m*3)+'/'+(d*3+1),(m+2)+'/'+d];
+  function val(f){var p=f.split('/');return (+p[0])/(+p[1])}
+  var want=val(ans);
+  var opts=[ans,(m+1)+'/'+d,(m*3)+'/'+(d*3+1),(m+2)+'/'+d].filter(function(x){return x===ans||Math.abs(val(x)-want)>1e-9});
+  while(opts.length<4){var dn=d*2+opts.length,nn=m+dn*opts.length;var f=nn+'/'+dn;if(Math.abs(val(f)-want)>1e-9&&opts.indexOf(f)<0)opts.push(f);else opts.push((m+opts.length)+'/'+(d+opts.length+1))}
   pickGame('➗ الكسور المتساوية','أي كسر يساوي '+m+'/'+d+'؟',opts,ans,cb,'رياضيات',null,'اضرب البسط والمقام في نفس الرقم: '+m+'/'+d+' = '+ans+'.');
  };
 
  /* 7) تقدير الكمية — numerosity without counting */
  window.__NEWGAMES.dots=function(cb){
   var a=6+Math.floor(Math.random()*7);
-  var b=Math.max(4,a+(Math.random()<.5?1:-1)*(1+Math.floor(Math.random()*3)));
+  var b=Math.max(4,a+(Math.random()<.5?1:-1)*(1+Math.floor(Math.random()*2)));
   var g1='',g2='';
   for(var i=0;i<a;i++)g1+='🔹';
   for(var j=0;j<b;j++)g2+='🔸';
   var ans=a>b?'المجموعة أ':'المجموعة ب';
-  pickGame('⚖️ تقدير الكمية','أنهي مجموعة فيها عناصر أكتر؟<br><b>أ:</b> '+g1+'<br><b>ب:</b> '+g2,['المجموعة أ','المجموعة ب'],ans,cb,'ملاحظة',null,'أ فيها '+a+' وب فيها '+b+'.');
+  pickGame('⚖️ مين فيهم أكتر؟','مين فيهم عناصر أكتر من غير ما تعدّ؟<br><b>أ:</b> '+g1+'<br><b>ب:</b> '+g2,['المجموعة أ','المجموعة ب'],ans,cb,'ملاحظة',null,'أ فيها '+a+' وب فيها '+b+'.');
  };
 
  /* 8) حساب الخصم — everyday percent maths */
@@ -1125,8 +1134,8 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   var price=prices[Math.floor(Math.random()*prices.length)];
   var pct=[10,20,25,50][Math.floor(Math.random()*4)];
   var ans=Math.round(price*(100-pct)/100);
-  var opts=[ans,ans+20,Math.max(1,ans-20),Math.round(price*(100-pct/2)/100)];
-  pickGame('🏷️ حساب الخصم','سعر '+price+' جنيه وعليه خصم '+pct+'%. تدفع كام؟',opts,ans,cb,'رياضيات',null,'الخصم '+pct+'% من '+price+' = '+(price-ans)+'، فتدفع '+ans+'.');
+  var opts=[ans,ans+20,Math.max(1,ans-20),price].filter(function(v,i,arr){return arr.indexOf(v)===i});
+  pickGame('🏷️ السعر بعد الخصم','سعر '+price+' جنيه وعليه خصم '+pct+'%. هتدفع كام بعد الخصم؟',opts,ans,cb,'رياضيات',null,'الخصم '+pct+'% من '+price+' = '+(price-ans)+'، فتدفع '+ans+'.');
  };
 
  /* 9) ترتيب الحروف — Arabic word scramble */
@@ -1137,7 +1146,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   var scr=letters.slice().sort(function(){return Math.random()-.5});
   if(scr.join('')===w)scr=letters.slice().reverse();
   var others=WORDS.filter(function(x){return x!==w}).sort(function(){return Math.random()-.5}).slice(0,3);
-  pickGame('🔀 ترتيب الحروف','الحروف: '+scr.join(' ')+'<br>أنهي كلمة تطلع منها؟',[w].concat(others),w,cb,'لغة',null,'الحروف دي بتكوّن كلمة «'+w+'».');
+  pickGame('🔀 كوّن الكلمة','الحروف: '+scr.join(' ')+'<br>كلمة واحدة بس تطلع من الحروف دي:',[w].concat(others),w,cb,'لغة',null,'الحروف دي بتكوّن كلمة «'+w+'».');
  };
 
  /* 10) حساب الوقت — clock arithmetic */
@@ -1151,7 +1160,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   var ans=H+':'+String(M).padStart(2,'0');
   var H2=H%12+1;if(H2===13)H2=1;
   var opts=[ans,H2+':'+String(M).padStart(2,'0'),H+':'+String((M+15)%60).padStart(2,'0'),(H===1?12:H-1)+':'+String(M).padStart(2,'0')];
-  pickGame('🕒 حساب الوقت','الساعة '+h+':'+String(mm).padStart(2,'0')+'، وبعد '+add+' دقيقة تبقى كام؟',opts,ans,cb,'منطق',null,'نحوّل لدقائق: '+(h*60+mm)+' + '+add+' = '+total+'، يعني '+ans+'.');
+  pickGame('🕒 زوّد الدقايق','الساعة الرقمية بتقول '+h+':'+String(mm).padStart(2,'0')+'. زوّد '+add+' دقيقة، تبقى كام؟',opts,ans,cb,'منطق',null,'نحوّل لدقائق: '+(h*60+mm)+' + '+add+' = '+total+'، يعني '+ans+'.');
  };
 
  /* library refresh so the new games show up in the grid and counts */
