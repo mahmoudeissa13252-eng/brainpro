@@ -50,7 +50,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 .trailgrid .tile{min-height:74px;font-size:24px}
 </style>
 </head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6.2</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6.3</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -64,7 +64,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 <section class="page" id="quiz"><div class="sectitle"><h3>📚 اختبر معلوماتك</h3></div><div class="panel"><p class="subtle">أسئلة عامة في العلوم والجغرافيا والتاريخ واللغة والتكنولوجيا. نتجنب إعادة الأسئلة الأخيرة، والاختيارات تتبدل.</p><button class="primary" onclick="startTrivia()">ابدأ مسابقة المعلومات</button></div><div class="sectitle"><h3>🧠 اختبارات المهارات</h3></div><div class="grid" id="skilltests"></div></section>
 <section class="page" id="progress"><div class="sectitle"><h3>📈 سجل تطورك</h3><button class="smallbtn" onclick="resetProgress()">إعادة ضبط</button></div><div class="panel" id="statsreport"></div><div class="sectitle"><h3>المهارات</h3></div><div class="panel" id="skillreport"></div></section>
 <section class="page" id="achievements"><div class="sectitle"><h3>🏆 الإنجازات</h3></div><div class="panel" id="achievementlist"></div></section>
-</main><div class="footer">Brain Pro v6.2 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
+</main><div class="footer">Brain Pro v6.3 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
@@ -161,8 +161,12 @@ const pool=[
 ['ما اسم الجهاز الذي يقيس درجة الحرارة؟',['بارومتر','ترمومتر','عداد سرعة','ميزان'],1,'الترمومتر يقيس درجة الحرارة.','science'],
 ['ما عاصمة تونس؟',['صفاقس','سوسة','تونس','بنزرت'],2,'مدينة تونس العاصمة.','geography']
 ];
-let state=JSON.parse(localStorage.getItem('brainpro_v4')||'{"points":0,"xp":0,"played":0,"best":0,"streak":0,"lastday":"","daily":0,"scores":[],"recentQ":[],"skill":{}}');
-function save(){localStorage.setItem('brainpro_v4',JSON.stringify(state));renderStats()}
+const __DEF={"points":0,"xp":0,"played":0,"best":0,"streak":0,"lastday":"","daily":0,"scores":[],"recentQ":[],"skill":{}};
+let __raw=null,__storeOK=true;
+try{__raw=localStorage.getItem('brainpro_v4')}catch(e){__storeOK=false}
+let state=__DEF;
+if(__raw){try{const p=JSON.parse(__raw);if(p&&typeof p==='object'){state=Object.assign({},__DEF,p);if(!Array.isArray(state.scores))state.scores=[];if(!state.skill||typeof state.skill!=='object')state.skill={}}}catch(e){state=__DEF}}
+function save(){try{localStorage.setItem('brainpro_v4',JSON.stringify(state))}catch(e){window.__storeFail&&window.__storeFail()}try{renderStats()}catch(e){}}
 function renderStats(){document.getElementById('points').textContent=state.points;document.getElementById('level').textContent=Math.floor(state.xp/100)+1;document.getElementById('played').textContent=state.played;document.getElementById('best').textContent=state.best;document.getElementById('xp').textContent=state.xp;document.getElementById('streak').textContent=state.streak;let d=Math.min(4,state.daily);document.getElementById('dailyprogress').style.width=(d*25)+'%';document.getElementById('dailylabel').textContent=d+' من 4'}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='progress')renderReport();if(id==='achievements')renderAchievements();window.scrollTo({top:0,behavior:'smooth'})}
@@ -755,7 +759,7 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   RETRY=0;seenAdd(sig);
   const arr=list.slice().sort(function(){return Math.random()-.5});
   modal('<h2>'+title+'</h2><p>'+question+'</p><div class="options">'+arr.map(function(x,n){return '<button class="opt" data-q="__Q__" data-pick="'+n+'">'+x+'</button>'}).join('')+'</div><button class="smallbtn" style="margin-top:10px" onclick="window.__skipQ()">تخطي السؤال</button>');
-  window.__skipQ=function(){if(QLOCK)return;closeModal();try{window.__gameNext&&window.__gameNext()}catch(e){}};
+  window.__skipQ=function(){if(QLOCK)return;try{typeof stopTick==='function'&&stopTick()}catch(e){}closeModal();try{window.__gameNext&&window.__gameNext()}catch(e){}};
   window.__pick=function(n){
    const ok=arr[n]===ans;finish(ok?20:5,skill,ok);
    const ex=ok?'':'<p class="subtle" style="color:#cfe0ff;line-height:1.8">'+((explain&&String(explain).length)?explain:'راجع السؤال وجرب مرة أخرى.')+'</p>';
@@ -1172,4 +1176,25 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
 })();
 </script>
 
+<script>
+/* ===== v6.3: storage safety, timer hygiene, honest privacy wording ===== */
+(function(){
+ window.__storeFail=function(){
+  if(document.getElementById('storewarn'))return;
+  const d=document.createElement('div');d.id='storewarn';
+  d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#5a2130;border:1px solid #b8556f;border-radius:14px;padding:12px;font-size:13px;line-height:1.7';
+  d.textContent='المتصفح مش قادر يحفظ التقدم (المساحة مليانة أو التخزين مقفول). تقدر تلعب عادي، بس النقط والنتائج مش هتتحفظ بعد ما تقفل الصفحة.';
+  document.body.appendChild(d);
+ };
+ try{const t='__t';localStorage.setItem(t,'1');localStorage.removeItem(t)}catch(e){window.__storeFail()}
+ const sec=document.getElementById('eval');
+ if(sec){
+  const box=document.createElement('div');
+  box.innerHTML='<div class="sectitle"><h3>الخصوصية والبيانات</h3></div><div class="panel"><p class="subtle" style="line-height:1.9">كل حاجة بتتحفظ على المتصفح ده بس: تقدمك، سجل الأسئلة، وإعدادات الراحة. مفيش حساب ومفيش سيرفر بيستقبل إجاباتك، ومفيش أدوات تتبع أو إعلانات.</p><p class="subtle" style="line-height:1.9">تحميل الصفحة نفسها بيعدي على GitHub Pages، وهو اللي بيوصل الملف للمتصفح. بعد ما تفتح مرة، الصفحة شغالة من الكاش عندك، لكن إحنا مش بنوعد إنها تفتح بدون إنترنت لو الكاش اتمسح.</p><p class="subtle" style="line-height:1.9">لو حد تاني بيستخدم نفس المتصفح، هيشوف تقدمك. ولو مسحت بيانات الموقع، كل السجل بيروح.</p></div>';
+  sec.appendChild(box);
+ }
+ const oc=window.closeModal;
+ window.closeModal=function(){try{typeof stopTick==='function'&&stopTick()}catch(e){}return oc.apply(this,arguments)};
+})();
+</script>
 </body></html>
