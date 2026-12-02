@@ -22,8 +22,31 @@ body.nomotion *{transition:none!important;animation:none!important}
 .a11ybtn.on{background:linear-gradient(110deg,#4a3a92,#234b70);border-color:#6076ae}
 .introex{background:var(--surface2);border:1px solid var(--stroke);border-radius:14px;padding:12px;line-height:1.9}
 </style>
+<style>
+/* ===== v6 palette: buttons clearly separated from the page background ===== */
+.feature{background:linear-gradient(160deg,#1d3157,#16233d);border:1.5px solid #3f66ab}
+#home .featuregrid>.feature:nth-child(1){background:linear-gradient(160deg,#33246e,#211a4a);border-color:#8b6cff}
+#home .featuregrid>.feature:nth-child(2){background:linear-gradient(160deg,#123a5c,#0e2a45);border-color:#2fb7ff}
+#home .featuregrid>.feature:nth-child(3){background:linear-gradient(160deg,#123f36,#0d2c27);border-color:#38d7a2}
+#home .featuregrid>.feature:nth-child(4){background:linear-gradient(160deg,#40320f,#2b220b);border-color:#ffd166}
+.opt{background:linear-gradient(180deg,#31558f,#26406f);border:1.5px solid #6c95e6;color:#fff;box-shadow:0 5px 16px #0a1730aa}
+.opt:hover,.opt:active{background:linear-gradient(180deg,#3d68ab,#2c4a83);border-color:#9dbcff}
+.tile{background:#26406f;border:1.5px solid #5d86d8}
+.gamecard{background:linear-gradient(160deg,#182742,#131f36);border:1.5px solid #35548a}
+.gamecard button{background:linear-gradient(180deg,#2f5390,#26406f);border:1.5px solid #5d86d8;color:#fff}
+.smallbtn{background:linear-gradient(180deg,#2f5390,#26406f);border:1.5px solid #5d86d8}
+.primary{background:linear-gradient(95deg,#7b4dff,#2fb7ff);box-shadow:0 10px 28px #4b75e566}
+.nav button{background:#1b2c4b;border:1.5px solid #35548a}
+.nav button.active{background:linear-gradient(110deg,#6a4ce0,#1f6fb2);border-color:#8fb0ff}
+.filters button{background:#1b2c4b;border:1.5px solid #35548a}
+.filters button.sel{background:#2f5390;color:#fff}
+.chip{background:#1b2c4b;border:1.5px solid #35548a}
+.panel,.stat{background:linear-gradient(145deg,#16243d,#101a2e);border:1px solid #2f4a75}
+.dialog{background:#152540;border:1px solid #44689f}
+.close{background:#2f5390;border:1.5px solid #5d86d8}
+</style>
 </head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v5 ε</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -37,7 +60,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 <section class="page" id="quiz"><div class="sectitle"><h3>📚 اختبر معلوماتك</h3></div><div class="panel"><p class="subtle">أسئلة عامة في العلوم والجغرافيا والتاريخ واللغة والتكنولوجيا. نتجنب إعادة الأسئلة الأخيرة، والاختيارات تتبدل.</p><button class="primary" onclick="startTrivia()">ابدأ مسابقة المعلومات</button></div><div class="sectitle"><h3>🧠 اختبارات المهارات</h3></div><div class="grid" id="skilltests"></div></section>
 <section class="page" id="progress"><div class="sectitle"><h3>📈 سجل تطورك</h3><button class="smallbtn" onclick="resetProgress()">إعادة ضبط</button></div><div class="panel" id="statsreport"></div><div class="sectitle"><h3>المهارات</h3></div><div class="panel" id="skillreport"></div></section>
 <section class="page" id="achievements"><div class="sectitle"><h3>🏆 الإنجازات</h3></div><div class="panel" id="achievementlist"></div></section>
-</main><div class="footer">Brain Pro v4.3 • تحديات متجددة • تقدمك محفوظ على جهازك</div>
+</main><div class="footer">Brain Pro v6 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
@@ -70,7 +93,17 @@ const games=[
 ['trivia','🌍','معلومات عامة','ثقافة','أسئلة ثقافية من بنك متنوع.','trivia'],
 ['science','🔬','معلومات علمية','ثقافة','أسئلة مبسطة في العلوم.','science'],
 ['geography','🌏','جغرافيا سريعة','ثقافة','بلدان وعواصم ومعلومات مكانية.','geography'],
-['creative','💭','تحدي التفكير الإبداعي','إبداع','تحديات مرنة تفتح التفكير خارج المعتاد.','creative']
+['creative','💭','تحدي التفكير الإبداعي','إبداع','تحديات مرنة تفتح التفكير خارج المعتاد.','creative'],
+['tilepattern','🔲','تذكر المربعات','ذاكرة بصرية','شوف المربعات المضيئة واضغط عليها بعد ما تختفي.','tilepattern'],
+['revspan','🔁','الأرقام بالعكس','ذاكرة','احفظ رقم واكتبه من الآخر للبداية.','revspan'],
+['coding','🔣','ترميز الرموز','سرعة','طابق كل رمز برقمه من المفتاح بسرعة.','coding'],
+['trail','🔗','توصيل الأرقام','تركيز','اضغط الأرقام بالترتيب قبل ما الوقت يخلص.','trail'],
+['spotchange','👀','كشف التغيير','ذاكرة بصرية','لاحظ المربع اللي اتغير بين الشكلين.','spotchange'],
+['equiv','➗','الكسور المتساوية','رياضيات','اختار الكسر اللي بيساوي الكسر المعطى.','equiv'],
+['dots','⚖️','تقدير الكمية','ملاحظة','اعرف أنهي مجموعة أكتر بدون عد.','dots'],
+['discount','🏷️','حساب الخصم','رياضيات','احسب السعر بعد الخصم زي المحلات.','discount'],
+['anagram','🔀','ترتيب الحروف','لغة','كوّن الكلمة الصح من حروف مبعثرة.','anagram'],
+['timecalc','🕒','حساب الوقت','منطق','احسب الوقت بعد إضافة دقائق.','timecalc']
 ];
 const pool=[
 ['ما الكوكب الأقرب إلى الشمس؟',['الأرض','عطارد','المريخ','زحل'],1,'عطارد هو أقرب كوكب إلى الشمس.','science'],
@@ -160,7 +193,7 @@ window.answerTrivia=(selected,correct,explanation,filter,callback)=>{let ok=sele
 let mixIndex=0;function quickMix(){mixIndex=0;runMix()}function runMix(){if(mixIndex>=5){modal('<h2>🎉 انتهى التحدي السريع!</h2><p>أنهيت 5 جولات متنوعة.</p><button class="primary" onclick="closeModal()">رجوع</button>');return}let modes=['math','pattern','logic','odd','trivia'];startGame(modes[mixIndex],()=>{mixIndex++;runMix()})}window.nextMix=()=>{mixIndex++;runMix()}
 function dailyChallenge(){let sequence=['memory','math','pattern','odd'];let idx=0;state.daily=0;save();function next(){if(idx>=sequence.length){modal('<h2>🏅 أكملت تحدي اليوم!</h2><p>أربع جولات انتهت. أحسنت!</p><button class="primary" onclick="closeModal()">إنهاء</button>');return}startGame(sequence[idx++],next)}next()}
 function startTrivia(){let i=0,score=0;function next(){if(i>=8){finish(score*4,'ثقافة');modal(`<h2>نتيجة المسابقة</h2><p>إجابات صحيحة: ${score} من 8</p><button class="primary" onclick="closeModal()">إغلاق</button>`);return}let q=getRandomQuestion('general');let opts=q[1].map((v,n)=>({v,n})).sort(()=>Math.random()-.5);modal(`<h2>📚 سؤال ${i+1} من 8</h2><p>${q[0]}</p><div class="options">${opts.map(o=>`<button class="opt" data-q="__Q__" data-pick="${o.n}">${o.v}</button>`).join('')}</div>`);window.__pick=(n)=>window.triviaAnswer(n,q[2],q[3])}window.triviaAnswer=(n,correct,ex)=>{if(n===correct)score++;finish(n===correct?10:3,'ثقافة');modal(`<h2>${n===correct?'صح!':'الإجابة الصحيحة'}</h2><p>${ex}</p><button class="primary" onclick="triviaNext()">التالي</button>`)};window.triviaNext=()=>{i++;next()};next()}
-function startGame(id,cb){if(CURGAME!==id){RETRY=0}CURGAME=id;window.__gameNext=typeof cb==='function'?cb:null;if(id==='memory')return memory(cb);if(id==='numbermemory')return numberMem(cb);if(id==='sequence')return sequence(cb);if(id==='wordmemory')return wordMem(cb);if(id==='math')return math(cb);if(id==='estimate')return estimate(cb);if(id==='fractions')return fraction(cb);if(id==='pattern')return pattern(cb);if(id==='logic'||id==='order'||id==='riddle')return logic(cb);if(id==='odd'||id==='visualsearch'||id==='count')return visual(id,cb);if(id==='stroop')return stroop(cb);if(id==='reaction')return reaction(cb);if(id==='shape'||id==='directions')return shapes(id,cb);if(id==='maze')return maze(cb);if(id==='word'||id==='synonym'||id==='opposite')return words(id,cb);if(id==='code')return code(cb);if(id==='sudoku')return sudoku(cb);if(id==='memorypath')return pathMem(cb);if(id==='compare')return compare(cb);if(id==='trivia'||id==='science'||id==='geography')return triviaMini(id,cb);if(id==='creative')return creative(cb)}
+function startGame(id,cb){if(window.__NEWGAMES&&window.__NEWGAMES[id]){window.__NEWGAMES[id](cb);return}if(CURGAME!==id){RETRY=0}CURGAME=id;window.__gameNext=typeof cb==='function'?cb:null;if(id==='memory')return memory(cb);if(id==='numbermemory')return numberMem(cb);if(id==='sequence')return sequence(cb);if(id==='wordmemory')return wordMem(cb);if(id==='math')return math(cb);if(id==='estimate')return estimate(cb);if(id==='fractions')return fraction(cb);if(id==='pattern')return pattern(cb);if(id==='logic'||id==='order'||id==='riddle')return logic(cb);if(id==='odd'||id==='visualsearch'||id==='count')return visual(id,cb);if(id==='stroop')return stroop(cb);if(id==='reaction')return reaction(cb);if(id==='shape'||id==='directions')return shapes(id,cb);if(id==='maze')return maze(cb);if(id==='word'||id==='synonym'||id==='opposite')return words(id,cb);if(id==='code')return code(cb);if(id==='sudoku')return sudoku(cb);if(id==='memorypath')return pathMem(cb);if(id==='compare')return compare(cb);if(id==='trivia'||id==='science'||id==='geography')return triviaMini(id,cb);if(id==='creative')return creative(cb)}
 function memory(cb){let faces=['🍉','🍓','🍋','🍇','🐱','🐼','🚀','🌟'],arr=[...faces,...faces].sort(()=>Math.random()-.5),open=[],hits=[],turn=0;function draw(){modal(`<h2>🃏 ذاكرة البطاقات</h2><p>حاول تطابق كل الأزواج. المحاولات: ${turn}</p><div class="cardsgrid">${arr.map((x,i)=>`<button class="tile ${hits.includes(i)?'hit':''} ${open.includes(i)?'open':''}" onclick="flipCard(${i})">${hits.includes(i)||open.includes(i)?x:'?'}</button>`).join('')}</div>`)}window.flipCard=i=>{if(open.includes(i)||hits.includes(i))return;open.push(i);if(open.length===2){turn++;if(arr[open[0]]===arr[open[1]])hits.push(...open);setTimeout(()=>{open=[];if(hits.length===16){finish(Math.max(10,50-turn*2),'ذاكرة');closeModal();cb?.()}else draw()},600)}draw()};draw()}
 function numberMem(cb){let n=String(Math.floor(1000+Math.random()*9000));modal(`<h2>🔢 ذاكرة الأرقام</h2><p>احفظ الرقم لمدة 3 ثوانٍ</p><h1 id="nmem">${n}</h1>`);const my=QID;setTimeout(()=>QID!==my?0:modal(`<h2>اكتب الرقم</h2><input class="inputanswer" id="nanswer" inputmode="numeric" placeholder="الرقم الذي حفظته"><button class="primary" style="margin-top:12px" onclick="numCheck()">تحقق</button>`),3000);window.numCheck=()=>{let ok=document.getElementById('nanswer').value===n;finish(ok?20:5,'ذاكرة');modal(`<h2>${ok?'ممتاز':'الرقم كان '+n}</h2><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>`)}}
 function sequence(cb){let seq=Array.from({length:5},()=>Math.floor(Math.random()*9)+1);modal(`<h2>🧩 تسلسل الذاكرة</h2><p>احفظ الترتيب</p><h1>${seq.join(' — ')}</h1>`);const my=QID;setTimeout(()=>QID!==my?0:modal(`<h2>اكتب الأرقام بالترتيب</h2><input class="inputanswer" id="seqin" placeholder="اكتب التسلسل"><button class="primary" style="margin-top:12px" onclick="seqCheck()">تحقق</button>`),3500);window.seqCheck=()=>{let ok=document.getElementById('seqin').value.replace(/\D/g,'')===seq.join('');finish(ok?25:5,'ذاكرة');modal(`<h2>${ok?'صحيح!':'التسلسل الصحيح'}</h2><p>${seq.join('')}</p><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>`)}}
@@ -909,7 +942,17 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   shape:'مثال: اختار الشكل اللي بيكمل النمط.',
   reaction:'مثال: استنى الأخضر يظهر وبعدين اضغط بأسرع ما يمكن.',
   code:'مثال: كل رمز ليه رقم، فك الرمز للأرقام.',
-  timesup:''
+  timesup:'',
+  tilepattern:'مثال: لو ظهرت 5 مربعات مضيئة، اضغط نفس الخمسة بعد ما يختفوا.',
+  revspan:'مثال: الرقم 4821 بالعكس يبقى 1284.',
+  coding:'مثال: لو المفتاح ◆ = 1 و ● = 2، فالرمز ● معناه 2.',
+  trail:'مثال: اضغط 1 ثم 2 ثم 3 لآخر رقم.',
+  spotchange:'مثال: لو الشكل كله أزرق وظهر مربع أخضر، هو ده اللي اتغير.',
+  equiv:'مثال: 2/3 = 4/6 لأنك ضربت البسط والمقام في 2.',
+  dots:'مثال: مجموعة فيها 9 عناصر أكتر من مجموعة فيها 6.',
+  discount:'مثال: 200 جنيه وعليهم خصم 25% يعني تدفع 150.',
+  anagram:'مثال: س ر د م ة ← مدرسة.',
+  timecalc:'مثال: 4:40 وبعد 35 دقيقة = 5:15.'
  };
  const KEY='brainpro_intro_v1';
  function intros(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
@@ -951,4 +994,169 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
  }catch(e){}
 })();
 </script>
+<script>
+/* ===== v6: ten new games, added to the existing library ===== */
+(function(){
+ function g(id){return games.filter(function(x){return x[0]===id})[0]}
+ function card(title,html,cls){modal('<h2>'+title+'</h2>'+html)}
+ window.__NEWGAMES={};
+
+ /* 1) تذكر المربعات — spatial recall like Lumosity's Memory Matrix */
+ window.__NEWGAMES.tilepattern=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var N=16,k=5,lit=[];
+  while(lit.length<k){var r=Math.floor(Math.random()*N);if(lit.indexOf(r)<0)lit.push(r)}
+  var cells=[];for(var i=0;i<N;i++)cells.push(i);
+  modal('<h2>🔲 تذكر المربعات</h2><p>احفظ المربعات المضيئة</p><div class="cardsgrid">'+cells.map(function(i){return '<div class="tile" style="'+(lit.indexOf(i)>=0?'background:#5b7cff;border-color:#9db4ff':'')+'"></div>'}).join('')+'</div>');
+  var my=QID;
+  setTimeout(function(){
+   if(QID!==my)return;
+   var picked=[];
+   modal('<h2>🔲 تذكر المربعات</h2><p>اضغط على '+k+' مربعات كانت مضيئة</p><div class="cardsgrid">'+cells.map(function(i){return '<button class="tile" data-tp="'+i+'"></button>'}).join('')+'</div><button class="primary" id="tpdone" style="margin-top:12px">خلصت</button>');
+   var box=document.getElementById('modalbody');
+   box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-tp]');if(!b)return;
+    var i=+b.getAttribute('data-tp');
+    var p=picked.indexOf(i);
+    if(p>=0){picked.splice(p,1);b.style.background='';b.style.borderColor=''}
+    else if(picked.length<k){picked.push(i);b.style.background='#3b5bdb';b.style.borderColor='#9db4ff'}
+   });
+   document.getElementById('tpdone').onclick=function(){
+    var ok=picked.filter(function(i){return lit.indexOf(i)>=0}).length;
+    var good=ok>=4;
+    finish(good?20:(ok>=3?10:5),'ذاكرة بصرية',good);
+    modal('<h2>'+(good?'صحيح ✓':'مش دقيق')+'</h2><p>كان فيه '+k+' مربعات مضيئة، ولقيت '+ok+' صح.</p><p class="subtle">المربعات كانت في المواضع: '+lit.map(function(i){return i+1}).join(' · ')+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   };
+  },1400);
+ };
+
+ /* 2) الأرقام بالعكس — backward span, working memory */
+ window.__NEWGAMES.revspan=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var n=String(Math.floor(1000+Math.random()*9000));
+  modal('<h2>🔁 الأرقام بالعكس</h2><p>احفظ الرقم</p><h1>'+n+'</h1>');
+  var my=QID;
+  setTimeout(function(){
+   if(QID!==my)return;
+   var ans=n.split('').reverse().join('');
+   modal('<h2>اكتب الرقم بالعكس</h2><input class="inputanswer" id="rvin" inputmode="numeric" placeholder="من الآخر للبداية"><button class="primary" id="rvgo" style="margin-top:12px">تحقق</button>');
+   document.getElementById('rvgo').onclick=function(){
+    var v=(document.getElementById('rvin').value||'').trim();
+    var ok=v===ans;
+    finish(ok?20:5,'ذاكرة',ok);
+    modal('<h2>'+(ok?'صحيح ✓':'الإجابة الصحيحة')+'</h2><p>'+ans+'</p><p class="subtle">'+(ok?'قرأته من الآخر صح.':'اقرأ الرقم من آخر خانة للبداية.')+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   };
+  },3000);
+ };
+
+ /* 3) ترميز الرموز — symbol digit coding, processing speed */
+ window.__NEWGAMES.coding=function(cb){
+  var syms=['◆','●','▲','■'].sort(function(){return Math.random()-.5});
+  var map={};syms.forEach(function(s,i){map[s]=i+1});
+  var q=syms[Math.floor(Math.random()*syms.length)];
+  var key=syms.map(function(s){return s+' = '+map[s]}).join('   ');
+  var ans=String(map[q]),opts=[ans,String(1+Math.floor(Math.random()*4)),String(1+Math.floor(Math.random()*4)),String(1+Math.floor(Math.random()*4))];
+  pickGame('🔣 ترميز الرموز','المفتاح: '+key+'<br>الرمز '+q+' = ؟',opts,ans,cb,'سرعة',null,'من المفتاح: '+q+' = '+ans+'.');
+ };
+
+ /* 4) توصيل الأرقام — trail making, attention */
+ window.__NEWGAMES.trail=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var nums=[1,2,3,4,5,6,7,8,9].sort(function(){return Math.random()-.5});
+  var next=1,t0=Date.now();
+  modal('<h2>🔗 توصيل الأرقام</h2><p>اضغط الأرقام من 1 لـ 9 بالترتيب</p><div class="cardsgrid">'+nums.map(function(n){return '<button class="tile" data-tr="'+n+'">'+n+'</button>'}).join('')+'</div>');
+  document.getElementById('modalbody').addEventListener('click',function(e){
+   var b=e.target.closest('[data-tr]');if(!b)return;
+   var n=+b.getAttribute('data-tr');
+   if(n!==next){b.style.background='#7a2b3a';setTimeout(function(){b.style.background=''},250);return}
+   b.style.background='#2f6f5a';b.disabled=true;next++;
+   if(next>9){
+    var s=Math.max(1,Math.round((Date.now()-t0)/1000));
+    var ok=s<=20;
+    finish(ok?20:10,'تركيز',ok);
+    modal('<h2>خلصت في '+s+' ثانية</h2><p class="subtle">الهدف كان أقل من 20 ثانية.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   }
+  });
+ };
+
+ /* 5) كشف التغيير — change detection */
+ window.__NEWGAMES.spotchange=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var N=9,pool=['🔵','🟢','🟡','🟣'];
+  var base=[];for(var i=0;i<N;i++)base.push(pool[Math.floor(Math.random()*pool.length)]);
+  var k=Math.floor(Math.random()*N),alt=base[k]==='🔵'?'🟢':'🔵';
+  modal('<h2>👀 كشف التغيير</h2><p>احفظ الشكل كويس</p><div class="cardsgrid">'+base.map(function(x){return '<div class="tile">'+x+'</div>'}).join('')+'</div>');
+  var my=QID;
+  setTimeout(function(){
+   if(QID!==my)return;
+   var second=base.slice();second[k]=alt;
+   modal('<h2>👀 كشف التغيير</h2><p>اضغط المربع اللي اتغير</p><div class="cardsgrid">'+second.map(function(x,i){return '<button class="tile" data-sc="'+i+'">'+x+'</button>'}).join('')+'</div>');
+   document.getElementById('modalbody').addEventListener('click',function(e){
+    var b=e.target.closest('[data-sc]');if(!b)return;
+    var ok=+b.getAttribute('data-sc')===k;
+    finish(ok?20:5,'ذاكرة بصرية',ok);
+    modal('<h2>'+(ok?'صحيح ✓':'مكان التغيير')+'</h2><p class="subtle">'+(ok?'لقطتها بسرعة.':'التغيير كان في المربع رقم '+(k+1)+' من فوق يمين.')+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   });
+  },1500);
+ };
+
+ /* 6) الكسور المتساوية — fraction equivalence, like Elevate */
+ window.__NEWGAMES.equiv=function(cb){
+  var d=2+Math.floor(Math.random()*4),m=1+Math.floor(Math.random()*3);
+  var ans=(m*2)+'/'+(d*2);
+  var opts=[ans,(m+1)+'/'+d,(m*3)+'/'+(d*3+1),(m+2)+'/'+d];
+  pickGame('➗ الكسور المتساوية','أي كسر يساوي '+m+'/'+d+'؟',opts,ans,cb,'رياضيات',null,'اضرب البسط والمقام في نفس الرقم: '+m+'/'+d+' = '+ans+'.');
+ };
+
+ /* 7) تقدير الكمية — numerosity without counting */
+ window.__NEWGAMES.dots=function(cb){
+  var a=6+Math.floor(Math.random()*7);
+  var b=Math.max(4,a+(Math.random()<.5?1:-1)*(1+Math.floor(Math.random()*3)));
+  var g1='',g2='';
+  for(var i=0;i<a;i++)g1+='🔹';
+  for(var j=0;j<b;j++)g2+='🔸';
+  var ans=a>b?'المجموعة أ':'المجموعة ب';
+  pickGame('⚖️ تقدير الكمية','أنهي مجموعة فيها عناصر أكتر؟<br><b>أ:</b> '+g1+'<br><b>ب:</b> '+g2,['المجموعة أ','المجموعة ب'],ans,cb,'ملاحظة',null,'أ فيها '+a+' وب فيها '+b+'.');
+ };
+
+ /* 8) حساب الخصم — everyday percent maths */
+ window.__NEWGAMES.discount=function(cb){
+  var prices=[120,160,200,240,300,400,500,800];
+  var price=prices[Math.floor(Math.random()*prices.length)];
+  var pct=[10,20,25,50][Math.floor(Math.random()*4)];
+  var ans=Math.round(price*(100-pct)/100);
+  var opts=[ans,ans+20,Math.max(1,ans-20),Math.round(price*(100-pct/2)/100)];
+  pickGame('🏷️ حساب الخصم','سعر '+price+' جنيه وعليه خصم '+pct+'%. تدفع كام؟',opts,ans,cb,'رياضيات',null,'الخصم '+pct+'% من '+price+' = '+(price-ans)+'، فتدفع '+ans+'.');
+ };
+
+ /* 9) ترتيب الحروف — Arabic word scramble */
+ window.__NEWGAMES.anagram=function(cb){
+  var WORDS=['مدرسة','كتاب','حديقة','نافذة','مفتاح','طاولة','سيارة','نجمة','كرسي','شجرة','ساعة','مدينة','قلم','بحر','سماء','نهر','ورقة','شباك','ملعقة','صندوق'];
+  var w=WORDS[Math.floor(Math.random()*WORDS.length)];
+  var letters=w.split('');
+  var scr=letters.slice().sort(function(){return Math.random()-.5});
+  if(scr.join('')===w)scr=letters.slice().reverse();
+  var others=WORDS.filter(function(x){return x!==w}).sort(function(){return Math.random()-.5}).slice(0,3);
+  pickGame('🔀 ترتيب الحروف','الحروف: '+scr.join(' ')+'<br>أنهي كلمة تطلع منها؟',[w].concat(others),w,cb,'لغة',null,'الحروف دي بتكوّن كلمة «'+w+'».');
+ };
+
+ /* 10) حساب الوقت — clock arithmetic */
+ window.__NEWGAMES.timecalc=function(cb){
+  var h=1+Math.floor(Math.random()*11);
+  var mm=[0,10,15,20,30,40,45][Math.floor(Math.random()*7)];
+  var add=[10,15,20,25,30,35,45][Math.floor(Math.random()*7)];
+  var total=h*60+mm+add;
+  var H=Math.floor(total/60)%12;if(H===0)H=12;
+  var M=total%60;
+  var ans=H+':'+String(M).padStart(2,'0');
+  var H2=H%12+1;if(H2===13)H2=1;
+  var opts=[ans,H2+':'+String(M).padStart(2,'0'),H+':'+String((M+15)%60).padStart(2,'0'),(H===1?12:H-1)+':'+String(M).padStart(2,'0')];
+  pickGame('🕒 حساب الوقت','الساعة '+h+':'+String(mm).padStart(2,'0')+'، وبعد '+add+' دقيقة تبقى كام؟',opts,ans,cb,'منطق',null,'نحوّل لدقائق: '+(h*60+mm)+' + '+add+' = '+total+'، يعني '+ans+'.');
+ };
+
+ /* library refresh so the new games show up in the grid and counts */
+ try{if(typeof renderGames==='function')renderGames()}catch(e){}
+})();
+</script>
+
 </body></html>
