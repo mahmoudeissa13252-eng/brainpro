@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f20"><title>Brain Pro v5 — درّب عقلك</title>
+<meta name="theme-color" content="#090f20"><title>Brain Pro v7 — درّب عقلك</title>
 <style>
 :root{--bg:#091020;--surface:#121d34;--surface2:#1a2946;--stroke:#293c5d;--text:#f0f4ff;--muted:#a7b5d1;--purple:#8154ff;--blue:#4a9bff;--mint:#38d7a2;--gold:#ffd166}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 90% 0,#202956 0,transparent 42%),radial-gradient(ellipse at 0 35%,#102a3d 0,transparent 40%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}header{position:sticky;top:0;z-index:10;background:#091020e8;backdrop-filter:blur(12px);border-bottom:1px solid #253553;padding:13px max(15px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brainlogo{height:45px;width:45px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#8b5cff,#33b9da);box-shadow:0 7px 25px #7555ff44}.brand h1{margin:0;font-size:22px}.brand small{color:var(--muted)}.topchips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--stroke);background:var(--surface);padding:8px 12px;border-radius:30px;font-weight:800}
@@ -49,8 +49,37 @@ body.nomotion *{transition:none!important;animation:none!important}
 .trailgrid{grid-template-columns:repeat(3,1fr);max-width:330px}
 .trailgrid .tile{min-height:74px;font-size:24px}
 </style>
+<style>
+/* ===== v7 colour system: bigger targets, question card, one colour per answer ===== */
+:root{
+ --q-bg:#1b2c52; --q-line:#7aa2ff;
+ --opt1:#2f5fd0; --opt1b:#6f95ff;
+ --opt2:#17765f; --opt2b:#4fd1a8;
+ --opt3:#9a5312; --opt3b:#ffb168;
+ --opt4:#7d3a95; --opt4b:#cf8bff;
+}
+.primary{min-height:58px;font-size:17.5px;border-radius:16px}
+.smallbtn{min-height:46px;font-size:15.5px;border-radius:14px}
+.opt{min-height:64px;font-size:17.5px;font-weight:850;color:#fff;border-width:2px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5}
+.options .opt:nth-child(4n+1){background:var(--opt1);border-color:var(--opt1b)}
+.options .opt:nth-child(4n+2){background:var(--opt2);border-color:var(--opt2b)}
+.options .opt:nth-child(4n+3){background:var(--opt3);border-color:var(--opt3b)}
+.options .opt:nth-child(4n+0){background:var(--opt4);border-color:var(--opt4b)}
+.options .opt:active{filter:brightness(1.15)}
+.dialog h2+.playq,.playq{background:var(--q-bg);border:2px solid var(--q-line);border-radius:16px;padding:14px;color:#f2f6ff;font-size:17.5px;line-height:1.8}
+.dialog h2+p{background:var(--q-bg);border:2px solid var(--q-line);border-radius:16px;padding:14px;color:#f2f6ff;font-size:17px;line-height:1.8;margin:0 0 12px}
+.feature{min-height:118px}
+.feature b{font-size:19px}
+.feature small{font-size:13.5px}
+.gamecard button{min-height:52px;font-size:16px;border-radius:14px}
+.nav button{min-height:46px;font-size:15.5px}
+.filters button{min-height:42px;font-size:14.5px}
+.chip{min-height:42px;font-size:14.5px}
+.tile{font-size:27px}
+.trailgrid .tile{min-height:84px}
+</style>
 </head><body>
-<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v6.3</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
+<header><div class="brand"><div class="brainlogo">🧠</div><div><h1>Brain Pro <small style="color:#8daeff">v7</small></h1><small>تدريب عقلك كل يوم</small></div></div><div class="topchips"><span class="chip">⭐ <span id="points">0</span></span><span class="chip">🏅 مستوى <span id="level">1</span></span></div></header>
 <main><nav class="nav"><button class="active" data-page="home">🏠 الرئيسية</button><button data-page="games">🎮 الألعاب</button><button data-page="daily">📅 تحدي اليوم</button><button data-page="quiz">📚 المعلومات</button><button data-page="progress">📈 تطورك</button><button data-page="achievements">🏆 الإنجازات</button></nav>
 <section class="page show" id="home">
 <div class="hero"><h2>كل يوم أقوى من امبارح!</h2><p>تدريبات متنوعة وجولات جديدة تتغير باستمرار. اختار تمرين أو ابدأ تحدي اليوم.</p><button class="primary" onclick="dailyChallenge()">ابدأ تحدي اليوم 🚀</button></div>
@@ -64,7 +93,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 <section class="page" id="quiz"><div class="sectitle"><h3>📚 اختبر معلوماتك</h3></div><div class="panel"><p class="subtle">أسئلة عامة في العلوم والجغرافيا والتاريخ واللغة والتكنولوجيا. نتجنب إعادة الأسئلة الأخيرة، والاختيارات تتبدل.</p><button class="primary" onclick="startTrivia()">ابدأ مسابقة المعلومات</button></div><div class="sectitle"><h3>🧠 اختبارات المهارات</h3></div><div class="grid" id="skilltests"></div></section>
 <section class="page" id="progress"><div class="sectitle"><h3>📈 سجل تطورك</h3><button class="smallbtn" onclick="resetProgress()">إعادة ضبط</button></div><div class="panel" id="statsreport"></div><div class="sectitle"><h3>المهارات</h3></div><div class="panel" id="skillreport"></div></section>
 <section class="page" id="achievements"><div class="sectitle"><h3>🏆 الإنجازات</h3></div><div class="panel" id="achievementlist"></div></section>
-</main><div class="footer">Brain Pro v6.3 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
+</main><div class="footer">Brain Pro v7 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
@@ -107,7 +136,20 @@ const games=[
 ['dots','⚖️','مين فيهم أكتر؟','ملاحظة','اعرف أنهي مجموعة أكتر بدون عد.','dots'],
 ['discount','🏷️','السعر بعد الخصم','رياضيات','احسب السعر بعد الخصم زي المحلات.','discount'],
 ['anagram','🔀','كوّن الكلمة','لغة','كوّن الكلمة الصح من حروف مبعثرة.','anagram'],
-['timecalc','🕒','زوّد الدقايق','منطق','احسب الوقت بعد إضافة دقائق.','timecalc']
+['timecalc','🕒','زوّد الدقايق','منطق','احسب الوقت بعد إضافة دقائق.','timecalc'],
+['nback','🔁','ذاكرة متتابعة','ذاكرة','تابع رموز ورا بعضها وعُدّ اللي بيتكرر بعد خطوتين.','nback'],
+['dualspan','🔢','ذاكرة انتقائية','ذاكرة','احفظ الأرقام بس وسط حروف مشتتة.','dualspan'],
+['assoc','🔗','ربط الرموز','ذاكرة','اربط كل رمز بكلمته وافتكرها.','assoc'],
+['inhibit','🚦','كبس ولا تكبس','تركيز','اكبس على الأخضر بس، وامتنع لو ظهرت «توقف».','inhibit'],
+['timesense','⏱️','إحساس بالوقت','تركيز','قدّر 10 ثواني من غير ما تعد.','timesense'],
+['mult2','✖️','ضرب سريع','رياضيات','اضرب عدد من خانتين في رقم واحد.','mult2'],
+['category','🧠','الكلمة الغريبة','لغة','اختار الكلمة اللي مش من نفس المجموعة.','category'],
+['gridpath','🛤️','المسار','مكاني','احفظ ترتيب مربعات المسار وكرره.','gridpath'],
+['water','🧪','فرز الألوان','تركيز','دوارق فيها ألوان مختلطة، رتب كل لون لوحده. مستويات وعدّ حركات وتراجع.','water'],
+['hanoi','🗼','أبراج هانوي','منطق','انقل الأقراص للعمود التالت بأقل حركات.','hanoi'],
+['vigilance','👁️','الانتباه المستمر','تركيز','اضغط لما تشوف الحرف الهدف وسط حروف تانية.','vigilance'],
+['samespeed','⚡','نفس ولا مختلف','سرعة','قارن رمزين بسرعة: نفس ولا مختلف.','samespeed'],
+['scale','⚖️','الميزان','منطق','استنتج عدد الدواير من نسبة المربعات.','scale']
 ];
 const pool=[
 ['ما الكوكب الأقرب إلى الشمس؟',['الأرض','عطارد','المريخ','زحل'],1,'عطارد هو أقرب كوكب إلى الشمس.','science'],
@@ -961,7 +1003,20 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   dots:'مثال: مجموعة فيها 9 عناصر أكتر من مجموعة فيها 6.',
   discount:'مثال: 200 جنيه وعليهم خصم 25% يعني تدفع 150.',
   anagram:'مثال: س ر د م ة ← مدرسة.',
-  timecalc:'مثال: 4:40 وبعد 35 دقيقة = 5:15.'
+  timecalc:'مثال: 4:40 وبعد 35 دقيقة = 5:15.',
+  nback:'مثال: ◆ ● ◆ ← الرمز التالت زي الأول بعد خطوتين، فبتعدّه.',
+  dualspan:'مثال: 7 أ 3 ب ← تكتب 73 بس.',
+  assoc:'مثال: ◆ = بحر، فلو اتسألت عن ◆ تختار بحر.',
+  inhibit:'مثال: كلمة «اضغط» بلون أخضر ← تكبس. كلمة «توقف» ← تمتنع.',
+  timesense:'مثال: عدّ في سرك لحد 10 واقف.',
+  mult2:'مثال: 34 × 6 = 204.',
+  category:'مثال: تفاح، موز، كرسي ← كرسي مش فاكهة.',
+  gridpath:'مثال: المسار 1 ثم 5 ثم 9، تعيد نفس الترتيب.',
+  water:'مثال: اضغط دورق فيه أحمر فوق أزرق، وبعدين دورق فاضي، ينزل الأحمر لوحده.',
+  hanoi:'مثال: انقل القرص الصغير الأول للعمود اللي في النص.',
+  vigilance:'مثال: ظهر «ن»؟ اضغط. ظهر «س»؟ استنى.',
+  samespeed:'مثال: ◆ ◆ نفس. ◆ ● مختلف.',
+  scale:'مثال: 2 مربع = 3 دواير، يبقى 4 مربع = 6 دواير.'
  };
  const KEY='brainpro_intro_v1';
  function intros(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
@@ -1197,4 +1252,540 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
  window.closeModal=function(){try{typeof stopTick==='function'&&stopTick()}catch(e){}return oc.apply(this,arguments)};
 })();
 </script>
+<script>
+/* ===== v7: eight more training games ===== */
+(function(){
+ window.__NEWGAMES=window.__NEWGAMES||{};
+
+ /* 11) ذاكرة متتابعة — 2-back counting, working memory */
+ window.__NEWGAMES.nback=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var pool=['◆','●','▲','■','★'];
+  var seq=[];for(var i=0;i<8;i++)seq.push(pool[Math.floor(Math.random()*pool.length)]);
+  seq[3]=seq[1];seq[6]=seq[4];
+  var idx=0,my=QID;
+  modal('<h2>🔁 ذاكرة متتابعة</h2><p>هنعرض 8 رموز واحدة ورا التانية. عُدّ كام مرة الرمز يبقى زي اللي قبله بخطوتين</p><h1 id="nb" style="font-size:52px">•</h1>');
+  var timer=setInterval(function(){
+   if(QID!==my){clearInterval(timer);return}
+   var el=document.getElementById('nb');
+   if(!el){clearInterval(timer);return}
+   if(idx>=seq.length){
+    clearInterval(timer);
+    var count=0;for(var k=2;k<seq.length;k++)if(seq[k]===seq[k-2])count++;
+    var ans=String(count);
+    pickGame('🔁 ذاكرة متتابعة','كام مرة ظهر رمز زي اللي قبله بخطوتين؟',[ans,String(count+1),String(Math.max(0,count-1)),String(count+2)],ans,cb,'ذاكرة',null,'التسلسل: '+seq.join(' ')+' والتطابقات '+ans+'.');
+    return;
+   }
+   el.textContent=seq[idx++];
+  },650);
+ };
+
+ /* 12) ذاكرة انتقائية — recall only the digits from a mixed list */
+ window.__NEWGAMES.dualspan=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var digits='23456789'.split(''),letters='أبجدهوزح'.split('');
+  var arr=[];
+  for(var i=0;i<3;i++)arr.push(digits[Math.floor(Math.random()*digits.length)]);
+  for(var j=0;j<3;j++)arr.push(letters[Math.floor(Math.random()*letters.length)]);
+  arr.sort(function(){return Math.random()-.5});
+  var want=arr.filter(function(x){return digits.indexOf(x)>=0}).join('');
+  modal('<h2>🔢 ذاكرة انتقائية</h2><p>احفظ الأرقام بس. الحروف للتشتيت</p><h1 style="letter-spacing:8px">'+arr.join(' ')+'</h1>');
+  var my=QID;
+  setTimeout(function(){
+   if(QID!==my)return;
+   modal('<h2>اكتب الأرقام بالترتيب</h2><p class="subtle">الأرقام بس، زي ما ظهرت</p><input class="inputanswer" id="dsin" inputmode="numeric" dir="ltr"><button class="primary" id="dsgo" style="margin-top:12px">تحقق</button>');
+   document.getElementById('dsgo').onclick=function(){
+    var v=(document.getElementById('dsin').value||'').replace(/\D/g,'');
+    var ok=v===want;
+    finish(ok?20:5,'ذاكرة',ok);
+    modal('<h2>'+(ok?'صحيح ✓':'الإجابة الصحيحة')+'</h2><p>'+want+'</p><p class="subtle">'+(ok?'مسكت الأرقام وسط الحروف.':'الأرقام كانت '+want.split('').join(' ')+' والحروف كانت تشتيت.')+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   };
+  },3200);
+ };
+
+ /* 13) ربط الرموز — associative memory */
+ window.__NEWGAMES.assoc=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var words=['بحر','قلم','جبل','شمس','باب','قمر'].sort(function(){return Math.random()-.5}).slice(0,3);
+  var syms=['◆','●','▲'].sort(function(){return Math.random()-.5});
+  var pairs=words.map(function(w,i){return [syms[i],w]});
+  var q=pairs[Math.floor(Math.random()*3)];
+  modal('<h2>🔗 ربط الرموز</h2><p>احفظ كل رمز مع كلمته</p><div class="introex" style="font-size:20px;line-height:2.2">'+pairs.map(function(p){return p[0]+' = '+p[1]}).join('<br>')+'</div>');
+  var my=QID;
+  setTimeout(function(){
+   if(QID!==my)return;
+   var opts=[q[1]].concat(words.filter(function(w){return w!==q[1]}).slice(0,3));
+   pickGame('🔗 ربط الرموز','الرمز '+q[0]+' كان مرتبط بأنهي كلمة؟',opts,q[1],cb,'ذاكرة',null,'الرمز '+q[0]+' كان معناه '+q[1]+'.');
+  },3500);
+ };
+
+ /* 14) كبس ولا تكبس — rule-switch inhibition */
+ window.__NEWGAMES.inhibit=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var trials=6,idx=0,hits=0,my=QID;
+  function step(){
+   if(QID!==my)return;
+   if(idx>=trials){
+    var good=hits>=5;
+    finish(good?20:8,'تركيز',good);
+    modal('<h2>'+hits+' من '+trials+' صح</h2><p class="subtle">القاعدة: تكبس على الأخضر بس، ولو ظهرت كلمة «توقف» امتنع.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   idx++;
+   var isStop=Math.random()<0.3, isGreen=Math.random()<0.6;
+   var label=isStop?'توقف':(isGreen?'اضغط':'استنى');
+   var col=isStop?'#7d3a95':(isGreen?'#17765f':'#2f5fd0');
+   var correct=isGreen&&!isStop;
+   modal('<h2>🚦 كبس ولا تكبس</h2><p>اكبس على الأخضر بس، وامتنع لو ظهرت «توقف»</p><div class="tile" style="background:'+col+';min-height:110px;font-size:26px">'+label+'</div><button class="primary" id="inGo" style="margin-top:12px">اكبس</button><button class="smallbtn" id="inNo" style="margin-top:8px">امتنع</button>');
+   function answer(pressed){
+    if(pressed===correct){hits++;step();return}
+    finish(5,'تركيز',false);
+    modal('<h2>الإجابة الصح</h2><p class="subtle">'+(correct?'كان لازم تكبس لأن اللون أخضر ومفيش «توقف».':'كان لازم تمتنع: '+(isStop?'الكلمة كانت «توقف».':'اللون مش أخضر.'))+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   }
+   document.getElementById('inGo').onclick=function(){answer(true)};
+   document.getElementById('inNo').onclick=function(){answer(false)};
+  }
+  step();
+ };
+
+ /* 15) إحساس بالوقت — estimate ten seconds */
+ window.__NEWGAMES.timesense=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  modal('<h2>⏱️ إحساس بالوقت</h2><p>اضغط «ابدأ»، وبعدين اضغط «وقف» لما تحس إن 10 ثواني عدّوا. من غير ما تعد</p><button class="primary" id="tsStart">ابدأ</button>');
+  document.getElementById('tsStart').onclick=function(){
+   var t0=Date.now();
+   modal('<h2>⏱️ إحساس بالوقت</h2><p>اضغط لما تحس إن 10 ثواني خلصوا</p><button class="primary" id="tsStop">وقف</button>');
+   document.getElementById('tsStop').onclick=function(){
+    var s=(Date.now()-t0)/1000, diff=Math.abs(s-10), ok=diff<=1.5;
+    finish(ok?20:Math.max(5,Math.round(20-diff*5)),'تركيز',ok);
+    modal('<h2>'+s.toFixed(1)+' ثانية</h2><p class="subtle">الهدف 10 ثواني بفرق أقل من 1.5 ثانية.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+   };
+  };
+ };
+
+ /* 16) ضرب سريع — two-digit by one-digit */
+ window.__NEWGAMES.mult2=function(cb){
+  var a=12+Math.floor(Math.random()*78), b=3+Math.floor(Math.random()*7);
+  var ans=a*b;
+  pickGame('✖️ ضرب سريع',a+' × '+b+' = ؟',[ans,ans+b,ans-b,ans+10],ans,cb,'رياضيات',null,a+' × '+b+' = '+ans+'.');
+ };
+
+ /* 17) الكلمة الغريبة — semantic category */
+ window.__NEWGAMES.category=function(cb){
+  var sets=[['تفاح','موز','عنب','كرسي'],['قلم','كتاب','دفتر','شمس'],['قط','كلب','حصان','باب'],['قاهرة','أسكندرية','جيزة','قمح'],['أحمر','أخضر','أزرق','حديد']];
+  var set=sets[Math.floor(Math.random()*sets.length)].sort(function(){return Math.random()-.5});
+  var ans=set.filter(function(w){return ['كرسي','شمس','باب','قمح','حديد'].indexOf(w)>=0})[0];
+  pickGame('🧠 الكلمة الغريبة','أنهي كلمة مش من نفس المجموعة؟',set,ans,cb,'لغة',null,'التلاتة التانيين من نفس المجموعة، و'+ans+' برّاها.');
+ };
+
+ /* 18) المسار — remember a path on a 3x3 grid */
+ window.__NEWGAMES.gridpath=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var N=9,path=[];
+  while(path.length<4){var r=Math.floor(Math.random()*N);if(path.indexOf(r)<0)path.push(r)}
+  var grid='<div class="cardsgrid trailgrid" style="grid-template-columns:repeat(3,1fr);max-width:300px">';
+  for(var i=0;i<N;i++){grid+='<div class="tile" style="'+(path.indexOf(i)>=0?'background:#5b7cff;border-color:#9db4ff':'')+'">'+(path.indexOf(i)>=0?(path.indexOf(i)+1):'')+'</div>'}
+  grid+='</div>';
+  modal('<h2>🛤️ المسار</h2><p>احفظ ترتيب المربعات</p>'+grid);
+  var my=QID;
+  setTimeout(function(){
+   if(QID!==my)return;
+   var g2='<div class="cardsgrid trailgrid" style="grid-template-columns:repeat(3,1fr);max-width:300px">';
+   for(var i=0;i<N;i++)g2+='<button class="tile" data-gp="'+i+'"></button>';
+   g2+='</div>';
+   modal('<h2>🛤️ المسار</h2><p>اضغط المربعات بنفس الترتيب</p>'+g2);
+   var picked=[];
+   document.getElementById('modalbody').addEventListener('click',function(e){
+    var b=e.target.closest('[data-gp]');if(!b)return;
+    var i=+b.getAttribute('data-gp');
+    b.style.background='#2f5390';b.disabled=true;picked.push(i);
+    if(picked.length===path.length){
+     var ok=picked.every(function(v,k){return v===path[k]});
+     finish(ok?20:5,'مكاني',ok);
+     modal('<h2>'+(ok?'صحيح ✓':'المسار الصح')+'</h2><p class="subtle">'+path.map(function(v){return v+1}).join(' ← ')+'</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    }
+   });
+  },2600);
+ };
+ try{if(typeof renderGames==='function')renderGames()}catch(e){}
+})();
+</script>
+
+<script>
+/* ===== v7: water sort, tower of hanoi, vigilance, same-speed, balance reasoning ===== */
+(function(){
+ window.__NEWGAMES=window.__NEWGAMES||{};
+
+ /* 19) فرز الألوان في الدوارق — water sort with levels, move count and undo */
+ window.__NEWGAMES.water=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var lvl=((state.waterLevel||0)%3)+1;
+  var nC=[3,4,5][lvl-1];
+  var pal=['#e0533f','#2f7bd0','#2fb37a','#e0b93f','#9b59d0'];
+  var CAP=4;
+  function solved(t){return t.every(function(x){return x.length===0||(x.length===CAP&&x.every(function(c){return c===x[0]}))})}
+  function canon(t){return t.map(function(x){return x.join(',')}).sort().join('|')}
+  function clone(t){return t.map(function(x){return x.slice()})}
+  function legalPour(t,a,b){
+   if(a===b)return false;
+   var A=t[a],B=t[b];
+   if(!A.length)return false;
+   if(B.length>=CAP)return false;
+   return B.length===0||B[B.length-1]===A[A.length-1];
+  }
+  function doPour(t,a,b){
+   var A=t[a],B=t[b],c=A[A.length-1];
+   while(A.length&&A[A.length-1]===c&&B.length<CAP){B.push(A.pop())}
+  }
+  function solvable(start){
+   var seen={},nodes=0,limit=120000;
+   function dfs(t){
+    if(nodes++>limit)return false;
+    if(solved(t))return true;
+    var k=canon(t);if(seen[k])return false;seen[k]=1;
+    for(var a=0;a<t.length;a++)for(var b=0;b<t.length;b++){
+     if(!legalPour(t,a,b))continue;
+     var n=clone(t);doPour(n,a,b);
+     if(dfs(n))return true;
+    }
+    return false;
+   }
+   return dfs(clone(start));
+  }
+  var tubes=null;
+  for(var attempt=0;attempt<40&&!tubes;attempt++){
+   var pool=[];for(var i=0;i<nC;i++)for(var j=0;j<CAP;j++)pool.push(pal[i]);
+   pool.sort(function(){return Math.random()-.5});
+   var cand=[];for(var k=0;k<nC;k++)cand.push(pool.slice(k*CAP,(k+1)*CAP));
+   cand.push([],[]);
+   if(solvable(cand))tubes=cand;
+  }
+  if(!tubes){tubes=[];for(var i2=0;i2<nC;i2++)tubes.push([pal[i2],pal[i2],pal[(i2+1)%nC],pal[(i2+2)%nC]]);tubes.push([],[])}
+  var history=[],moves=0,sel=-1;
+  var tok={};window.__waterTok=tok;
+  document.getElementById('modalbody').addEventListener('click',function(e){
+   if(window.__waterTok!==tok)return;
+   var el=e.target.closest('[data-wt]');if(!el)return;
+   var i=+el.getAttribute('data-wt');
+   if(sel<0){if(tubes[i].length){sel=i;draw()}return}
+   if(sel===i){sel=-1;draw();return}
+   if(legalPour(tubes,sel,i)){
+    history.push({t:clone(tubes),m:moves});
+    doPour(tubes,sel,i);moves++;sel=-1;draw();
+    if(solved(tubes)){
+     var best=nC*3;
+     var good=moves<=best+6;
+     state.waterLevel=(state.waterLevel||0)+1;try{save()}catch(e){}
+     finish(good?20:12,'تركيز',good);
+     window.__waterTok=null;
+     modal('<h2>خلصت المستوى 🎉</h2><p>'+moves+' حركة. المستوى الجاي أصعب شوية.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    }
+   }else{sel=-1;draw()}
+  });
+  function draw(){
+   var html='<h2>🧪 فرز الألوان</h2><p class="subtle">انقل الألوان لحد ما كل دورق يبقى لون واحد. المستوى '+lvl+' · حركات: '+moves+'</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';
+   tubes.forEach(function(t,i){
+    html+='<div data-wt="'+i+'" style="width:46px;height:170px;border:2px solid '+(i===sel?'#9db4ff':'#5d86d8')+';border-radius:6px 6px 18px 18px;display:flex;flex-direction:column-reverse;justify-content:flex-start;padding:3px;background:#0d172b;cursor:pointer">';
+    var marks={'#e0533f':'●','#2f7bd0':'▲','#2fb37a':'■','#e0b93f':'★','#9b59d0':'◆'};
+    t.forEach(function(c){html+='<div style="height:38px;background:'+c+';border-radius:4px;margin-top:2px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85);font-size:15px;line-height:1">'+(marks[c]||'')+'</div>'});
+    html+='</div>';
+   });
+   html+='</div><div style="display:flex;gap:8px;margin-top:12px"><button class="smallbtn" id="wUndo">تراجع</button><button class="smallbtn" id="wReset">من الأول</button></div>';
+   modal(html);
+   var u=document.getElementById('wUndo');if(u)u.onclick=function(){var h=history.pop();if(h){tubes=h.t;moves=h.m;sel=-1;draw()}};
+   var r=document.getElementById('wReset');if(r)r.onclick=function(){sel=-1;history=[];moves=0;window.__NEWGAMES.water(cb)};
+  }
+  draw();
+ };
+
+ /* 20) أبراج هانوي — planning */
+ window.__NEWGAMES.hanoi=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var pegs=[[3,2,1],[],[]],moves=0,sel=-1,best=7;
+  function draw(){
+   var html='<h2>🗼 أبراج هانوي</h2><p class="subtle">انقل كل الأقراص للعمود التالت. ممنوع قرص أكبر فوق أصغر. حركات: '+moves+'</p><div style="display:flex;gap:10px;justify-content:center;align-items:flex-end;height:200px">';
+   pegs.forEach(function(p,i){
+    html+='<div data-hp="'+i+'" style="width:88px;height:190px;border-bottom:6px solid '+(i===sel?'#9db4ff':'#5d86d8')+';display:flex;flex-direction:column-reverse;align-items:center;gap:3px;cursor:pointer">';
+    p.forEach(function(d){html+='<div style="height:26px;width:'+(30+d*16)+'px;background:linear-gradient(180deg,#4a7bd0,#2f5390);border:1px solid #7aa2ff;border-radius:7px"></div>'});
+    html+='</div>';
+   });
+   html+='</div><button class="smallbtn" id="hReset" style="margin-top:12px">من الأول</button>';
+   modal(html);
+   document.getElementById('modalbody').addEventListener('click',function(e){
+    var el=e.target.closest('[data-hp]');if(!el)return;
+    var i=+el.getAttribute('data-hp');
+    if(sel<0){if(pegs[i].length){sel=i;draw()}return}
+    if(sel===i){sel=-1;draw();return}
+    var d=pegs[sel][pegs[sel].length-1];
+    if(pegs[i].length===0||pegs[i][pegs[i].length-1]>d){pegs[i].push(pegs[sel].pop());moves++;sel=-1;draw()}
+    else{sel=-1;draw()}
+    if(pegs[2].length===3){
+     var good=moves<=best+2;
+     finish(good?20:12,'منطق',good);
+     modal('<h2>خلصت في '+moves+' حركة</h2><p class="subtle">أقل عدد حركات ممكن: '+best+'.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    }
+   });
+   var r=document.getElementById('hReset');if(r)r.onclick=function(){pegs=[[3,2,1],[],[]];moves=0;sel=-1;draw()};
+  }
+  draw();
+ };
+
+ /* 21) الانتباه المستمر — vigilance over a letter stream */
+ window.__NEWGAMES.vigilance=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var letters=['ب','ت','ث','ج','ح','خ','ن','س','ش','ص'];
+  var target='ن';
+  var trials=22,idx=0,hits=0,miss=0,falseAlarm=0,targets=0,my=QID,seen=false;
+  function step(){
+   if(idx>=trials){
+    var good=hits>=3&&falseAlarm<=1;
+    finish(good?20:8,'تركيز',good);
+    modal('<h2>النتيجة</h2><p>لقيت '+hits+' من '+targets+' هدف، وضغطت بالغلط '+falseAlarm+' مرة.</p><p class="subtle">المطلوب: تلاحظ حرف «'+target+'» وسط الحروف التانية من غير ما تستعجل.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   idx++;
+   var isT=Math.random()<0.2;
+   var ch=isT?target:letters[Math.floor(Math.random()*letters.length)];
+   if(ch===target)isT=true;
+   if(isT)targets++;
+   seen=false;
+   modal('<h2>👁️ الانتباه المستمر</h2><p class="subtle">اضغط بس لما تشوف حرف «'+target+'» · '+idx+'/'+trials+'</p><div class="tile" style="min-height:120px;font-size:54px">'+ch+'</div><button class="primary" id="vGo" style="margin-top:12px">شفت «'+target+'»</button>');
+   my=QID;
+   document.getElementById('vGo').onclick=function(){
+    if(seen)return;seen=true;
+    if(isT)hits++;else falseAlarm++;
+    step();
+   };
+   setTimeout(function(){
+    if(QID!==my||seen)return;
+    if(isT)miss++;
+    step();
+   },900);
+  }
+  step();
+ };
+
+ /* 22) نفس ولا مختلف — processing speed on symbol pairs */
+ window.__NEWGAMES.samespeed=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var trials=6,idx=0,correct=0,t0=Date.now(),my=QID;
+  function step(){
+   if(idx>=trials){
+    var secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+    var good=correct>=5;
+    finish(good?20:8,'سرعة',good);
+    modal('<h2>'+correct+' من '+trials+' في '+secs+' ثانية</h2><p class="subtle">الهدف 5 صح على الأقل.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   idx++;
+   var pool=['◆','●','▲','■','★','✦'];
+   var a=pool[Math.floor(Math.random()*pool.length)];
+   var same=Math.random()<0.5;
+   var b=same?a:pool.filter(function(x){return x!==a})[Math.floor(Math.random()*(pool.length-1))];
+   modal('<h2>⚡ نفس ولا مختلف</h2><p class="subtle">'+idx+'/'+trials+'</p><div style="display:flex;gap:26px;justify-content:center;font-size:56px"><span>'+a+'</span><span>'+b+'</span></div><button class="primary" id="ssSame" style="margin-top:14px">نفس</button><button class="smallbtn" id="ssDiff" style="margin-top:8px">مختلف</button>');
+   my=QID;
+   function ans(v){
+    if(v===same)correct++;
+    step();
+   }
+   document.getElementById('ssSame').onclick=function(){ans(true)};
+   document.getElementById('ssDiff').onclick=function(){ans(false)};
+  }
+  step();
+ };
+
+ /* 23) الميزان — proportional reasoning */
+ window.__NEWGAMES.scale=function(cb){
+  var a=2+Math.floor(Math.random()*3), b=3+Math.floor(Math.random()*3);
+  var k=2+Math.floor(Math.random()*3);
+  var ans=b*k;
+  pickGame('⚖️ الميزان',a+' مربعات = '+b+' دواير.<br>'+ (a*k) +' مربعات = كام دايرة؟',[ans,ans+a,ans-b,ans+k],ans,cb,'منطق',null,'كل مربع = '+(b/a).toFixed(2).replace(/\.00$/,'')+' دايرة، فـ '+(a*k)+' مربع = '+ans+' دايرة.');
+ };
+ try{if(typeof renderGames==='function')renderGames()}catch(e){}
+})();
+</script>
+
+<script>
+/* ===== v7.1 — committee fixes: real trial counts, real paradigms ===== */
+(function(){
+ var NG=window.__NEWGAMES;if(!NG)return;
+
+ /* n-back, interactive: 12 items, answer every item */
+ NG.nback=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var pool=['◆','●','▲','■','★'];
+  var n=12,seq=[];
+  for(var i=0;i<n;i++){seq.push((i>=2&&Math.random()<0.33)?seq[i-2]:pool[Math.floor(Math.random()*pool.length)])}
+  var k=0,hit=0,targets=0,fa=0,my=QID;
+  function step(){
+   if(k>=n){
+    var ok=targets>0&&hit/targets>=0.7&&fa<=1;
+    finish(ok?22:Math.max(5,Math.round(22*hit/Math.max(1,targets)-fa*3)),'ذاكرة',ok);
+    modal('<h2>'+hit+' من '+targets+'</h2><p class="subtle">مسكت '+hit+' تطابق من '+targets+'، وضغطت زيادة '+fa+' مرة. الهدف: ٧٠٪ من التطابقات وأقل من غلطة زيادة.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   var ch=seq[k];k++;
+   var isT=k>=3&&seq[k-1]===seq[k-3];
+   if(isT)targets++;
+   modal('<h2>🔁 ذاكرة متتابعة</h2><p class="subtle">'+k+'/'+n+' · الرمز ده زي اللي قبله بخطوتين؟</p><div class="tile" style="min-height:120px;font-size:56px">'+ch+'</div><button class="primary" id="nbYes" style="margin-top:12px">زي اللي قبله بخطوتين</button><button class="smallbtn" id="nbNo" style="margin-top:8px">مش زي</button>');
+   my=QID;
+   document.getElementById('nbYes').onclick=function(){if(isT)hit++;else fa++;step()};
+   document.getElementById('nbNo').onclick=function(){step()};
+  }
+  step();
+ };
+
+ /* Stroop inhibition: 12 trials, ink vs word */
+ NG.inhibit=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var cols=[['أحمر','#e0533f'],['أزرق','#2f7bd0'],['أخضر','#2fb37a'],['أصفر','#e0b93f']];
+  var trials=12,idx=0,ok=0,incong=0,my=QID;
+  function step(){
+   if(idx>=trials){
+    var good=ok>=10;
+    finish(good?22:Math.max(5,ok*2),'تركيز',good);
+    modal('<h2>'+ok+' من '+trials+'</h2><p class="subtle">القاعدة: اختار لون الحبر، مش الكلمة المكتوبة. ده اللي بيقيس كف الاندفاع.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   idx++;
+   var w=cols[Math.floor(Math.random()*4)],c=cols[Math.floor(Math.random()*4)];
+   if(w[0]!==c[0])incong++;
+   var opts=cols.map(function(x,i){return '<button class="opt" data-c="'+x[0]+'" style="background:'+x[1]+';color:#fff;font-weight:700">'+x[0]+'</button>'}).join('');
+   modal('<h2>🎨 لون الحبر</h2><p class="subtle">'+idx+'/'+trials+' · الكلمة المكتوبة هي «'+w[0]+'». اضغط على لون الحبر.</p><div class="tile" style="min-height:110px;font-size:44px;color:'+c[1]+';font-weight:800">'+w[0]+'</div><div class="options">'+opts+'</div>');
+   my=QID;
+   Array.prototype.forEach.call(document.querySelectorAll('#modalbody .opt'),function(b){
+    b.onclick=function(){
+     if(b.getAttribute('data-c')===c[0])ok++;
+     step();
+    };
+   });
+  }
+  step();
+ };
+
+ /* time perception: 5 trials, hidden clock, averaged error */
+ NG.timesense=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var durs=[5,8,10,12,15],i=0,errs=[],my=QID;
+  function step(){
+   if(i>=durs.length){
+    var avg=errs.reduce(function(a,b){return a+b},0)/errs.length;
+    var ok=avg<=1.8;
+    finish(ok?22:Math.max(5,Math.round(22-avg*4)),'تركيز',ok);
+    modal('<h2>متوسط الفرق '+avg.toFixed(1)+' ثانية</h2><p class="subtle">قدّرت '+durs.length+' مدد مختلفة. الهدف فرق أقل من ١.٨ ثانية في المتوسط.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   var want=durs[i];i++;
+   modal('<h2>⏱️ إحساس بالوقت</h2><p class="subtle">'+i+'/'+durs.length+' · من غير ما تعد، اضغط «وقف» لما تحس إن '+want+' ثواني خلصوا</p><button class="primary" id="tsStart">ابدأ</button>');
+   my=QID;
+   document.getElementById('tsStart').onclick=function(){
+    var t0=Date.now();
+    modal('<h2>⏱️ '+want+' ثواني</h2><p class="subtle">اضغط لما تحس إن الوقت خلص</p><button class="primary" id="tsStop">وقف</button>');
+    my=QID;
+    document.getElementById('tsStop').onclick=function(){
+     var s=(Date.now()-t0)/1000;errs.push(Math.abs(s-want));
+     modal('<h2>'+s.toFixed(1)+' ثانية</h2><p class="subtle">المطلوب '+want+'. فرق '+(Math.abs(s-want)).toFixed(1)+' ثانية.</p><button class="primary" id="tsNext">اللي بعده</button>');
+     my=QID;
+     document.getElementById('tsNext').onclick=step;
+    };
+   };
+  }
+  step();
+ };
+
+ /* vigilance: 45 letters, varied timing, real sustained attention */
+ NG.vigilance=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var letters=['ب','ت','ث','ج','ح','خ','ن','س','ش','ص','ق','ف'],target='ن';
+  var trials=45,k=0,hit=0,targets=0,fa=0,miss=0,my=QID,seen=false,timer=null;
+  function step(){
+   if(timer){clearTimeout(timer);timer=null}
+   if(k>=trials){
+    var ok=targets>0&&hit/targets>=0.75&&fa<=2;
+    finish(ok?24:Math.max(5,Math.round(24*hit/Math.max(1,targets)-fa*2)),'تركيز',ok);
+    modal('<h2>'+hit+' من '+targets+'</h2><p class="subtle">وضغطت غلط '+fa+' مرة. الهدف: ٧٥٪ من الأهداف وأقل من ٣ ضغطات غلط.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   var isT=Math.random()<0.25;
+   var ch=isT?target:letters[Math.floor(Math.random()*letters.length)];
+   if(ch===target)isT=true;
+   if(isT)targets++;
+   k++;seen=false;
+   modal('<h2>👁️ الانتباه المستمر</h2><p class="subtle">'+k+'/'+trials+' · اضغط بس على «'+target+'»</p><div class="tile" style="min-height:130px;font-size:58px">'+ch+'</div><button class="primary" id="vGo" style="margin-top:12px">شفت «'+target+'»</button>');
+   my=QID;
+   document.getElementById('vGo').onclick=function(){
+    if(seen)return;seen=true;
+    if(isT)hit++;else fa++;
+    step();
+   };
+   timer=setTimeout(function(){
+    if(QID!==my||seen)return;
+    if(isT)miss++;
+    step();
+   },900+Math.floor(Math.random()*700));
+  }
+  step();
+ };
+
+ /* same/different: 20 trials, accuracy first */
+ NG.samespeed=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var pool=['◆','●','▲','■','★','✦'];
+  var trials=20,k=0,ok=0,t0=Date.now(),my=QID;
+  function step(){
+   if(k>=trials){
+    var secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+    var good=ok>=16;
+    finish(good?24:Math.max(5,ok),'سرعة',good);
+    modal('<h2>'+ok+' من '+trials+' في '+secs+' ثانية</h2><p class="subtle">الهدف ١٦ صح على الأقل. الدقة أهم من السرعة.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   var a=pool[Math.floor(Math.random()*pool.length)];
+   var same=Math.random()<0.5;
+   var b=same?a:pool.filter(function(x){return x!==a})[Math.floor(Math.random()*(pool.length-1))];
+   k++;
+   modal('<h2>⚡ نفس ولا مختلف</h2><p class="subtle">'+k+'/'+trials+'</p><div style="display:flex;gap:26px;justify-content:center;font-size:58px"><span>'+a+'</span><span>'+b+'</span></div><button class="primary" id="ssSame" style="margin-top:14px">نفس</button><button class="smallbtn" id="ssDiff" style="margin-top:8px">مختلف</button>');
+   my=QID;
+   function ans(v){if(v===same)ok++;step()}
+   document.getElementById('ssSame').onclick=function(){ans(true)};
+   document.getElementById('ssDiff').onclick=function(){ans(false)};
+  }
+  step();
+ };
+
+ /* proportional reasoning: 5-question ladder */
+ NG.scale=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var qs=[];
+  var base=[[2,3,4],[3,4,6],[4,6,2],[5,2,10],[6,9,4]];
+  base.forEach(function(q){
+   var a=q[0],b=q[1],c=q[2],ans=c*b/a;
+   if(ans%1!==0){a=2;b=3;c=4;ans=6}
+   qs.push({t:a+' مربع = '+b+' دواير، يبقى '+c+' مربع = كام دايرة؟',ans:ans});
+  });
+  var k=0,ok=0,my=QID;
+  function step(){
+   if(k>=qs.length){
+    var good=ok>=4;
+    finish(good?22:Math.max(5,ok*4),'منطق',good);
+    modal('<h2>'+ok+' من '+qs.length+'</h2><p class="subtle">ده استدلال تناسبي: نفس النسبة تتكبر أو تتصغر.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   var q=qs[k];k++;
+   var opts=[q.ans,q.ans+1,q.ans-1,q.ans+2].filter(function(v,i,arr){return v>0&&arr.indexOf(v)===i}).sort(function(){return Math.random()-.5});
+   while(opts.length<4){var cand=q.ans+opts.length+3;if(opts.indexOf(cand)<0)opts.push(cand)}
+   var html='<h2>⚖️ الميزان</h2><p class="subtle">'+k+'/'+qs.length+'</p><p style="font-size:20px;line-height:1.7">'+q.t+'</p><div class="options">';
+   opts.forEach(function(v,i){html+='<button class="opt" data-v="'+v+'">'+v+'</button>'});
+   html+='</div>';
+   modal(html);
+   my=QID;
+   Array.prototype.forEach.call(document.querySelectorAll('#modalbody .opt'),function(b){
+    b.onclick=function(){if(+b.getAttribute('data-v')===q.ans)ok++;step()};
+   });
+  }
+  step();
+ };
+})();
+</script>
+
 </body></html>
