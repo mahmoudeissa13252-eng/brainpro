@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f20"><title>Brain Pro v7.2 — درّب عقلك</title>
+<meta name="theme-color" content="#090f20"><title>Brain Pro v7.3 — درّب عقلك</title>
 <style>
 :root{--bg:#091020;--surface:#121d34;--surface2:#1a2946;--stroke:#293c5d;--text:#f0f4ff;--muted:#a7b5d1;--purple:#8154ff;--blue:#4a9bff;--mint:#38d7a2;--gold:#ffd166}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 90% 0,#202956 0,transparent 42%),radial-gradient(ellipse at 0 35%,#102a3d 0,transparent 40%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}header{position:sticky;top:0;z-index:10;background:#091020e8;backdrop-filter:blur(12px);border-bottom:1px solid #253553;padding:13px max(15px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brainlogo{height:45px;width:45px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#8b5cff,#33b9da);box-shadow:0 7px 25px #7555ff44}.brand h1{margin:0;font-size:22px}.brand small{color:var(--muted)}.topchips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--stroke);background:var(--surface);padding:8px 12px;border-radius:30px;font-weight:800}
@@ -93,7 +93,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 <section class="page" id="quiz"><div class="sectitle"><h3>📚 اختبر معلوماتك</h3></div><div class="panel"><p class="subtle">أسئلة عامة في العلوم والجغرافيا والتاريخ واللغة والتكنولوجيا. نتجنب إعادة الأسئلة الأخيرة، والاختيارات تتبدل.</p><button class="primary" onclick="startTrivia()">ابدأ مسابقة المعلومات</button></div><div class="sectitle"><h3>🧠 اختبارات المهارات</h3></div><div class="grid" id="skilltests"></div></section>
 <section class="page" id="progress"><div class="sectitle"><h3>📈 سجل تطورك</h3><button class="smallbtn" onclick="resetProgress()">إعادة ضبط</button></div><div class="panel" id="statsreport"></div><div class="sectitle"><h3>المهارات</h3></div><div class="panel" id="skillreport"></div></section>
 <section class="page" id="achievements"><div class="sectitle"><h3>🏆 الإنجازات</h3></div><div class="panel" id="achievementlist"></div></section>
-</main><div class="footer">Brain Pro v7.2 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
+</main><div class="footer">Brain Pro v7.3 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
@@ -154,7 +154,8 @@ const games=[
 ['dualtask','🎯','مهمتين مع بعض','تركيز','راقب حرف هدف وعدّ حروف تانية في نفس الوقت.','dualtask'],
 ['stopsignal','🚦','توقف مفاجئ','تركيز','اضغط ناحية السهم، وامتنع لما تظهر علامة التوقف.','stopsignal'],
 ['rhythm','🥁','الإيقاع','تركيز','اسمع ٤ نبضات وكررها بنفس السرعة.','rhythm'],
-['switchtask','🔀','تبديل المهام','تركيز','اضغط بالتبادل بين الأرقام والحروف بالترتيب.','switchtask']
+['switchtask','🔀','تبديل المهام','تركيز','اضغط بالتبادل بين الأرقام والحروف بالترتيب.','switchtask'],
+['logicgrid','🕵️','شبكة الاستنتاج','منطق','استبعد الاحتمالات لحد ما تعرف مين بيشرب إيه.','logicgrid']
 ];
 const pool=[
 ['ما الكوكب الأقرب إلى الشمس؟',['الأرض','عطارد','المريخ','زحل'],1,'عطارد هو أقرب كوكب إلى الشمس.','science'],
@@ -1075,7 +1076,8 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   dualtask:'مثال: شفت «ن»؟ اضغط هدف. وفي نفس الوقت عدّ حروف «ت» و«ص».',
   stopsignal:'مثال: ظهر سهم شمال؟ اضغط شمال. ظهر «توقف» بالأحمر؟ ارفع إيدك.',
   rhythm:'مثال: ٤ نبضات كل نص ثانية تقريبًا، كررهم بنفس السرعة.',
-  switchtask:'مثال: 1 ثم أ ثم 2 ثم ب، وهكذا لحد 4 ود.'
+  switchtask:'مثال: 1 ثم أ ثم 2 ثم ب، وهكذا لحد 4 ود.',
+  logicgrid:'مثال: سارة بتشرب شاي، وكريم مش بيشرب عصير، يبقى أحمد بيشرب عصير.'
  };
  const KEY='brainpro_intro_v1';
  function intros(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
@@ -2181,6 +2183,36 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
    });
   }
   draw();
+ };
+
+ /* 6) شبكة الاستنتاج — logic grid deduction, 5 rounds */
+ NG.logicgrid=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var people=['أحمد','سارة','كريم'],drinks=['شاي','قهوة','عصير'];
+  var k=0,ok=0,total=5;
+  function round(){
+   var ps=people.slice().sort(function(){return Math.random()-.5});
+   var ds=drinks.slice().sort(function(){return Math.random()-.5});
+   var map={};ps.forEach(function(p,i){map[p]=ds[i]});
+   var target=ps[0],other1=ps[1],other2=ps[2];
+   var clues=['• '+other1+' بيشرب '+map[other1]+'.','• '+other2+' مش بيشرب '+map[target]+'.'];
+   clues.sort(function(){return Math.random()-.5});
+   var right=map[target];
+   var opts=drinks.slice().sort(function(){return Math.random()-.5});
+   modal('<h2>🕵️ شبكة الاستنتاج</h2><p class="subtle">'+(k+1)+'/'+total+' · ٣ أشخاص و٣ مشروبات، كل واحد بيشرب حاجة مختلفة.</p><p style="line-height:1.9">'+clues.join('<br>')+'</p><p><b>'+target+' بيشرب إيه؟</b></p><div class="options">'+opts.map(function(d){return '<button class="opt" data-v="'+d+'">'+d+'</button>'}).join('')+'</div>');
+   Array.prototype.forEach.call(document.querySelectorAll('#modalbody .opt'),function(b){
+    b.onclick=function(){
+     if(b.getAttribute('data-v')===right)ok++;
+     k++;
+     if(k>=total){
+      var good=ok>=4;
+      finish(good?24:Math.max(5,ok*4),'منطق',good);
+      modal('<h2>'+ok+' من '+total+'</h2><p class="subtle">ده استنتاج من شروط: بتستبعد الاحتمالات لحد ما يفضل احتمال واحد. مش حفظ ومش تخمين.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+     } else round();
+    };
+   });
+  }
+  round();
  };
 })();
 </script>
