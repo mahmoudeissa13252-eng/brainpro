@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090f20"><title>Brain Pro v7.1 — درّب عقلك</title>
+<meta name="theme-color" content="#090f20"><title>Brain Pro v7.2 — درّب عقلك</title>
 <style>
 :root{--bg:#091020;--surface:#121d34;--surface2:#1a2946;--stroke:#293c5d;--text:#f0f4ff;--muted:#a7b5d1;--purple:#8154ff;--blue:#4a9bff;--mint:#38d7a2;--gold:#ffd166}
 *{box-sizing:border-box}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 90% 0,#202956 0,transparent 42%),radial-gradient(ellipse at 0 35%,#102a3d 0,transparent 40%),var(--bg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}header{position:sticky;top:0;z-index:10;background:#091020e8;backdrop-filter:blur(12px);border-bottom:1px solid #253553;padding:13px max(15px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.brainlogo{height:45px;width:45px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,#8b5cff,#33b9da);box-shadow:0 7px 25px #7555ff44}.brand h1{margin:0;font-size:22px}.brand small{color:var(--muted)}.topchips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--stroke);background:var(--surface);padding:8px 12px;border-radius:30px;font-weight:800}
@@ -93,7 +93,7 @@ body.nomotion *{transition:none!important;animation:none!important}
 <section class="page" id="quiz"><div class="sectitle"><h3>📚 اختبر معلوماتك</h3></div><div class="panel"><p class="subtle">أسئلة عامة في العلوم والجغرافيا والتاريخ واللغة والتكنولوجيا. نتجنب إعادة الأسئلة الأخيرة، والاختيارات تتبدل.</p><button class="primary" onclick="startTrivia()">ابدأ مسابقة المعلومات</button></div><div class="sectitle"><h3>🧠 اختبارات المهارات</h3></div><div class="grid" id="skilltests"></div></section>
 <section class="page" id="progress"><div class="sectitle"><h3>📈 سجل تطورك</h3><button class="smallbtn" onclick="resetProgress()">إعادة ضبط</button></div><div class="panel" id="statsreport"></div><div class="sectitle"><h3>المهارات</h3></div><div class="panel" id="skillreport"></div></section>
 <section class="page" id="achievements"><div class="sectitle"><h3>🏆 الإنجازات</h3></div><div class="panel" id="achievementlist"></div></section>
-</main><div class="footer">Brain Pro v7.1 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
+</main><div class="footer">Brain Pro v7.2 · مجاني بالكامل · بدون حساب ولا إعلانات</div>
 <div class="modal" id="modal"><div class="dialog"><button class="close" onclick="closeModal()">✕</button><div id="modalbody"></div></div></div><div class="toast" id="toast"></div>
 <script>
 const games=[
@@ -149,7 +149,12 @@ const games=[
 ['hanoi','🗼','أبراج هانوي','منطق','انقل الأقراص للعمود التالت بأقل حركات.','hanoi'],
 ['vigilance','👁️','الانتباه المستمر','تركيز','اضغط لما تشوف الحرف الهدف وسط حروف تانية.','vigilance'],
 ['samespeed','⚡','نفس ولا مختلف','سرعة','قارن رمزين بسرعة: نفس ولا مختلف.','samespeed'],
-['scale','⚖️','الميزان','منطق','استنتج عدد الدواير من نسبة المربعات.','scale']
+['scale','⚖️','الميزان','منطق','استنتج عدد الدواير من نسبة المربعات.','scale'],
+['runningmemory','🧠','آخر ٣','ذاكرة','سيب العناصر القديمة واحفظ آخر ٣ بس.','runningmemory'],
+['dualtask','🎯','مهمتين مع بعض','تركيز','راقب حرف هدف وعدّ حروف تانية في نفس الوقت.','dualtask'],
+['stopsignal','🚦','توقف مفاجئ','تركيز','اضغط ناحية السهم، وامتنع لما تظهر علامة التوقف.','stopsignal'],
+['rhythm','🥁','الإيقاع','تركيز','اسمع ٤ نبضات وكررها بنفس السرعة.','rhythm'],
+['switchtask','🔀','تبديل المهام','تركيز','اضغط بالتبادل بين الأرقام والحروف بالترتيب.','switchtask']
 ];
 const pool=[
 ['ما الكوكب الأقرب إلى الشمس؟',['الأرض','عطارد','المريخ','زحل'],1,'عطارد هو أقرب كوكب إلى الشمس.','science'],
@@ -380,7 +385,56 @@ function pathMem(cb){
 }
 function compare(cb){let a=Math.floor(Math.random()*900)+10,b=Math.floor(Math.random()*900)+10;if(a===b)b=a+7;pickGame('⚖️ الأكبر والأصغر',`أي رقم أكبر: ${a} أم ${b}؟`,[a,b],a>b?a:b,cb,'سرعة')}
 function triviaMini(id,cb){let filter=id==='science'?'science':id==='geography'?'geography':'general';let q=getRandomQuestion(filter),opts=q[1].map((x,i)=>({x,i})).sort(()=>Math.random()-.5);modal(`<h2>${id==='science'?'🔬 علوم':id==='geography'?'🌏 جغرافيا':'🌍 معلومات عامة'}</h2><p>${q[0]}</p><div class="options">${opts.map(o=>`<button class="opt" data-q="__Q__" data-pick="${o.i}">${o.x}</button>`).join('')}</div>`);window.__pick=(n)=>window.trmini(n,q[2],q[3]);window.trmini=(n,a,e)=>{finish(n===a?20:5,'ثقافة');modal(`<h2>${n===a?'صحيح!':'الإجابة الصحيحة'}</h2><p>${e}</p><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>`)}}
-function creative(cb){let prompts=['اذكر 3 استخدامات مختلفة لملعقة غير الأكل.','كيف يمكن نقل الماء دون كوب أو زجاجة؟','اذكر فكرة تساعد على تنظيم وقتك بطريقة جديدة.','اختر شيئًا يوميًا وتخيل كيف تطوره.'];let p=prompts[Math.floor(Math.random()*prompts.length)];modal(`<h2>💭 التفكير الإبداعي</h2><p>${p}</p><textarea class="inputanswer" id="creativein" rows="4" placeholder="اكتب أفكارك هنا…"></textarea><button class="primary" style="margin-top:10px" onclick="creativeDone()">حفظ الإجابة</button>`);window.creativeDone=()=>{let v=document.getElementById('creativein').value.trim();finish(v.length>20?20:10,'إبداع');modal(`<h2>فكرة رائعة — حاول دائمًا توليد أكثر من إجابة!</h2><p>تم تسجيل نتيجة هذا التحدي.</p><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>`)}}
+function creative(cb){const CP=[
+['استخدامات بديلة','اذكر 3 استخدامات مختلفة لملعقة غير الأكل.'],
+['استخدامات بديلة','اذكر 3 استخدامات لكوب بلاستيك غير الشرب.'],
+['استخدامات بديلة','اذكر 3 استخدامات لعلاقة ملابس غير تعليق الهدوم.'],
+['استخدامات بديلة','اذكر 3 استخدامات لكرتونة فاضية.'],
+['استخدامات بديلة','اذكر 3 استخدامات لجورب قديم مفرد.'],
+['استخدامات بديلة','اذكر 3 استخدامات لقلم جاف انتهى حبره.'],
+['استخدامات بديلة','اذكر 3 استخدامات لزجاجة مياه فاضية.'],
+['استخدامات بديلة','اذكر 3 استخدامات لورقة A4 واحدة.'],
+['تحسين الأشياء','اختر شيئًا تستخدمه كل يوم واقترح تحسينين يخليه أسهل.'],
+['تحسين الأشياء','إزاي تطور كرسي المكتب عشان يريح ظهرك أكتر؟'],
+['تحسين الأشياء','إزاي تخلي المذاكرة أسرع من غير ما تفقد التركيز؟'],
+['تحسين الأشياء','إزاي تحسن شكل غرفتك بأقل من 200 جنيه؟'],
+['تحسين الأشياء','إزاي تخلي موبايلك يستهلك بطارية أقل؟'],
+['تحسين الأشياء','اقترح طريقة جديدة لتنظيم وقتك في يوم مزدحم.'],
+['حل مشاكل','كيف يمكن نقل الماء دون كوب أو زجاجة؟'],
+['حل مشاكل','عندك 3 أطفال وعندك موزتين، توزعهم إزاي؟'],
+['حل مشاكل','إزاي تعرف إن الميزان اللي عندك مضبوط من غير أثقال؟'],
+['حل مشاكل','إزاي تحفظ مكان مفاتيحك كل يوم من غير ما تنساها؟'],
+['حل مشاكل','إزاي تنقل بيضة واحدة لمسافة 10 أمتار من غير ما تتكسر؟'],
+['حل مشاكل','إزاي تبرد مية من غير تلاجة؟'],
+['تخيل','تخيل إن عندك ساعة بتوقف الوقت دقيقة واحدة كل يوم، هتستخدمها في إيه؟'],
+['تخيل','تخيل إن الكهرباء قطعت أسبوع، إيه أول 3 حاجات هتعملها؟'],
+['تخيل','لو قدرت تفهم لغة الحيوانات لمدة يوم، هتعمل إيه؟'],
+['تخيل','تخيل مدرسة من غير امتحانات، هيتقيس فيها إيه؟'],
+['تخيل','لو سافرت مكان جديد ومفيش إنترنت، هتقضي وقتك إزاي؟'],
+['تخيل','تخيل إنك تفتح مشروع صغير بـ5000 جنيه، هيكون إيه؟'],
+['تفسير','إيه 3 أسباب ممكن تخلي شخص ينسى مواعيده؟'],
+['تفسير','ليه الناس بتحب تسمع نفس الأغنية كذا مرة؟'],
+['تفسير','إيه اللي يخلي حد يزهد في حاجة كان بيحبها؟'],
+['تفسير','ليه بنفتكر الحاجات اللي قبل النوم أكتر؟'],
+['تفسير','إيه الفرق بين اللي بيتعلم بسرعة واللي بيتعلم ببطء؟'],
+['مقارنة','قارن بين القراءة على الورق والقراءة على الشاشة في 3 نقاط.'],
+['مقارنة','إيه أحسن: تشتغل في الصبح بدري ولا بالليل؟ وليه؟'],
+['مقارنة','الشغل الفردي ولا الشغل في فريق: إيه ميزة كل واحد؟'],
+['مقارنة','المشي ولا الجري: إيه اللي يفيد أكتر في يومك؟'],
+['قرار','معاك 1000 جنيه: تشتري كتاب ولا تروح رحلة؟ برر.'],
+['قرار','لو لازم تختار مهارة واحدة تتعلمها في شهر، تختار إيه؟'],
+['قرار','مديرك طلب منك شغل زيادة وأنت مشغول: هتعمل إيه؟'],
+['قرار','صاحبك اتأخر عليك ساعة: تتصرف إزاي؟'],
+['قرار','لو هتختار 3 كتب تقرأهم في السنة، هتختار ليه؟']
+];
+let fresh=CP.filter(function(x){return !seenHas('C:'+x[1])});
+if(!fresh.length){CP.forEach(function(x){delete SEEN['C:'+x[1]]});fresh=CP;toast('لفّيت كل تحديات التفكير، هنبدأ من الأول')}
+let pick=fresh[Math.floor(Math.random()*fresh.length)];
+seenAdd('C:'+pick[1]);
+let p=pick[1],cat=pick[0];
+modal(`<h2>💭 التفكير الإبداعي</h2><p class="subtle">النوع: ${cat} · ${fresh.length} تحدي متاح في اللفة دي</p><p>${p}</p><textarea class="inputanswer" id="creativein" rows="4" placeholder="اكتب أفكارك هنا…"></textarea><button class="primary" style="margin-top:10px" onclick="creativeDone()">حفظ الإجابة</button>`);
+window.creativeDone=()=>{let v=document.getElementById('creativein').value.trim();finish(v.length>20?20:10,'إبداع');modal(`<h2>${v.length>20?'فكرة كاملة ✓':'خلّيها أطول في المرة الجاية'}</h2><p class="subtle">الهدف مش إجابة واحدة صح، الهدف توليد أكتر من فكرة وتبريرها.</p><button class="primary" onclick="closeModal();window.__gameNext?.()">متابعة</button>`)}}
+
 function renderReport(){document.getElementById('statsreport').innerHTML=`<div class="reportrow"><b>المستوى</b><span>${Math.floor(state.xp/100)+1} (${state.xp%100}/100 XP)</span></div><div class="reportrow"><b>إجمالي النقاط</b><span>${state.points}</span></div><div class="reportrow"><b>الألعاب المكتملة</b><span>${state.played}</span></div><div class="reportrow"><b>أفضل نتيجة</b><span>${state.best}</span></div><div class="reportrow"><b>سلسلة الأيام</b><span>${state.streak}</span></div><div class="reportrow"><b>آخر نتائج</b><span>${state.scores.slice(-6).join(' • ')||'لا يوجد بعد'}</span></div>`;let entries=Object.entries(state.skill).sort((a,b)=>b[1]-a[1]);document.getElementById('skillreport').innerHTML=entries.length?entries.map(([s,v])=>`<div class="reportrow"><b>${s}</b><span>${v} نقطة</span></div>`).join(''):'ابدأ التدريب لتظهر نتائج المهارات هنا.'}
 function renderAchievements(){let a=[['🌱','بداية الطريق','إكمال أول لعبة',state.played>=1],['🎮','لاعب نشيط','إكمال 10 ألعاب',state.played>=10],['⭐','جامع النقاط','جمع 100 نقطة',state.points>=100],['🧠','مستوى 5','الوصول للمستوى الخامس',Math.floor(state.xp/100)+1>=5],['🔥','الاستمرارية','3 أيام متتالية',state.streak>=3],['🏅','رقم قياسي','أفضل نتيجة 50+',state.best>=50],['📚','محب المعرفة','إكمال 10 أسئلة ثقافة',state.skill['ثقافة']>=100]];document.getElementById('achievementlist').innerHTML=a.map(x=>`<div class="achievement ${x[3]?'unlocked':''}"><b>${x[0]} ${x[1]}</b><br><small>${x[2]} — ${x[3]?'تم فتحها ✓':'لم تفتح بعد'}</small></div>`).join('')}
 function resetProgress(){if(confirm('مسح كل تقدمك المحلي؟')){state={points:0,xp:0,played:0,best:0,streak:0,lastday:'',daily:0,scores:[],recentQ:[],skill:{}};save();renderReport();renderAchievements();toast('تمت إعادة ضبط التقدم')}}
@@ -1016,7 +1070,12 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
   hanoi:'مثال: انقل القرص الصغير الأول للعمود اللي في النص.',
   vigilance:'مثال: ظهر «ن»؟ اضغط. ظهر «س»؟ استنى.',
   samespeed:'مثال: ◆ ◆ نفس. ◆ ● مختلف.',
-  scale:'مثال: 2 مربع = 3 دواير، يبقى 4 مربع = 6 دواير.'
+  scale:'مثال: 2 مربع = 3 دواير، يبقى 4 مربع = 6 دواير.',
+  runningmemory:'مثال: ظهرت ١٠ عناصر، آخر ٣ بس هما اللي هتختارهم.',
+  dualtask:'مثال: شفت «ن»؟ اضغط هدف. وفي نفس الوقت عدّ حروف «ت» و«ص».',
+  stopsignal:'مثال: ظهر سهم شمال؟ اضغط شمال. ظهر «توقف» بالأحمر؟ ارفع إيدك.',
+  rhythm:'مثال: ٤ نبضات كل نص ثانية تقريبًا، كررهم بنفس السرعة.',
+  switchtask:'مثال: 1 ثم أ ثم 2 ثم ب، وهكذا لحد 4 ود.'
  };
  const KEY='brainpro_intro_v1';
  function intros(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
@@ -1911,6 +1970,217 @@ renderGames();renderStats();renderSuggested();renderSkillTests();renderAchieveme
    });
   }
   step();
+ };
+})();
+</script>
+
+<script>
+/* ===== v7.2: five new game types — logic matrix, divided attention, stop-signal, rhythm, task switching ===== */
+(function(){
+ var NG=window.__NEWGAMES=window.__NEWGAMES||{};
+
+ /* 1) آخر ٣ — running memory: keep only the most recent items */
+ NG.runningmemory=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var items=['🍎','🚗','🌙','🔑','🐟','🎈','📘','⚽','🌵','☕','🎵','🕯️'];
+  var seq=items.slice().sort(function(){return Math.random()-.5}).slice(0,10);
+  var i=0,my=QID;
+  modal('<h2>🧠 آخر ٣</h2><p class="subtle">١٠ عناصر هتظهر واحدة ورا التانية. المطلوب تحفظ آخر ٣ بس، بالترتيب. العناصر القديمة مش مهمة.</p><button class="primary" id="rmGo">ابدأ</button>');
+  my=QID;
+  document.getElementById('rmGo').onclick=function(){
+   var box=null;
+   modal('<h2>🧠 آخر ٣</h2><div id="rmBox" class="tile" style="min-height:130px;font-size:54px">·</div>');
+   my=QID;
+   var iv=setInterval(function(){
+    if(QID!==my){clearInterval(iv);return}
+    var b=document.getElementById('rmBox');
+    if(!b){clearInterval(iv);return}
+    b.textContent=seq[i];i++;
+    if(i>=seq.length){
+     clearInterval(iv);
+     setTimeout(function(){
+      if(QID!==my)return;
+      var right=seq.slice(-3).join('');
+      var wrongs=[];
+      while(wrongs.length<3){
+       var a=seq.slice().sort(function(){return Math.random()-.5}).slice(0,3).join('');
+       if(a!==right&&wrongs.indexOf(a)<0)wrongs.push(a);
+      }
+      var opts=[right].concat(wrongs).sort(function(){return Math.random()-.5});
+      modal('<h2>إيه آخر ٣ ظهروا؟</h2><p class="subtle">بالترتيب من الأول للآخر</p><div class="options">'+opts.map(function(o,k){return '<button class="opt" data-v="'+k+'">'+o+'</button>'}).join('')+'</div>');
+      Array.prototype.forEach.call(document.querySelectorAll('#modalbody .opt'),function(btn){
+       btn.onclick=function(){
+        var good=opts[+btn.getAttribute('data-v')]===right;
+        finish(good?22:8,'ذاكرة',good);
+        modal('<h2>'+(good?'صح ✓':'الإجابة الصح: '+right)+'</h2><p class="subtle">اللعبة دي بتقيس تحديث الذاكرة العاملة: لازم تسيب القديم وتفضل آخر ٣ بس.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+       };
+      });
+     },600);
+    }
+   },650);
+  };
+ };
+
+ /* 2) مهمتين مع بعض — divided attention: press targets while counting a second stream */
+ NG.dualtask=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var letters=['ب','ت','ن','س','ح','ق','ش','ص'],target='ن',mark=['ت','ص'];
+  var trials=24,i=0,hit=0,miss=0,fa=0,targets=0,counter=0,my=QID,seen=false,timer=null;
+  function step(){
+   if(timer){clearTimeout(timer);timer=null}
+   if(i>=trials){
+    var good=hit>=Math.max(1,Math.ceil(targets*0.7))&&fa<=2;
+    finish(good?24:Math.max(5,Math.round(24*hit/Math.max(1,targets)-fa*2)),'تركيز',good);
+    var opts=[counter,counter+1,counter-1,counter+2].filter(function(v,j,a){return v>=0&&a.indexOf(v)===j}).sort(function(){return Math.random()-.5});
+    modal('<h2>'+hit+' من '+targets+' على الهدف</h2><p class="subtle">وضغطت غلط '+fa+' مرة. فاضل سؤال واحد: العداد الخفي وصل كام؟</p><div class="options">'+opts.map(function(v){return '<button class="opt" data-v="'+v+'">'+v+'</button>'}).join('')+'</div>');
+    Array.prototype.forEach.call(document.querySelectorAll('#modalbody .opt'),function(b){
+     b.onclick=function(){
+      var right=+b.getAttribute('data-v')===counter;
+      if(right){state.points+=8;try{save()}catch(e){}}
+      modal('<h2>'+(right?'العداد صح ✓':'العداد كان '+counter)+'</h2><p class="subtle">ده الجزء التاني من المهمة: تراقب حاجة وتعدّ حاجة في نفس الوقت.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+     };
+    });
+    return;
+   }
+   var isT=Math.random()<0.28;
+   var ch=isT?target:letters[Math.floor(Math.random()*letters.length)];
+   if(ch===target)isT=true;
+   if(isT)targets++;
+   var isMark=mark.indexOf(ch)>=0;
+   if(isMark)counter++;
+   i++;seen=false;
+   modal('<h2>🎯 مهمتين مع بعض</h2><p class="subtle">'+i+'/'+trials+' · اضغط «هدف» لما تشوف «'+target+'» · وفي نفس الوقت عدّ الحروف «ت» و«ص» في دماغك</p><div class="tile" style="min-height:120px;font-size:56px">'+ch+'</div><button class="primary" id="dtGo" style="margin-top:12px">هدف</button>');
+   my=QID;
+   document.getElementById('dtGo').onclick=function(){
+    if(seen)return;seen=true;
+    if(isT)hit++;else fa++;
+    step();
+   };
+   timer=setTimeout(function(){
+    if(QID!==my||seen)return;
+    if(isT)miss++;
+    step();
+   },1100);
+  }
+  step();
+ };
+
+ /* 3) توقف مفاجئ — stop-signal task, 16 trials */
+ NG.stopsignal=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var trials=16,i=0,go=0,goOk=0,stopTrials=0,stopOk=0,my=QID,stopTimer=null,answered=false;
+  function step(){
+   if(stopTimer){clearTimeout(stopTimer);stopTimer=null}
+   if(i>=trials){
+    var acc=go>0?goOk/go:0,inh=stopTrials>0?stopOk/stopTrials:1;
+    var good=acc>=0.8&&inh>=0.5;
+    finish(good?26:Math.max(5,Math.round(26*(acc*0.6+inh*0.4))),'تركيز',good);
+    modal('<h2>سرعة '+Math.round(acc*100)+'٪ · كف '+Math.round(inh*100)+'٪</h2><p class="subtle">السرعة = ضغطاتك الصح على الأسهم. الكف = مرات اللي قدرت توقف فيها لما ظهرت علامة التوقف.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    return;
+   }
+   i++;
+   var dir=Math.random()<0.5?'left':'right';
+   var isStop=Math.random()<0.3;
+   answered=false;
+   if(isStop)stopTrials++;else go++;
+   modal('<h2>🚦 توقف مفاجئ</h2><p class="subtle">'+i+'/'+trials+' · اضغط ناحية السهم. لو ظهرت «توقف» بالأحمر، امتنع.</p><div id="ssBox" class="tile" style="min-height:120px;font-size:60px">'+(dir==='left'?'⬅️':'➡️')+'</div><button class="primary" id="ssL" style="margin-top:12px">شمال</button><button class="primary" id="ssR" style="margin-top:8px">يمين</button>');
+   my=QID;
+   function answer(side){
+    if(answered)return;answered=true;
+    if(stopTimer){clearTimeout(stopTimer);stopTimer=null}
+    if(isStop){ /* pressed during stop: inhibition failure */ }
+    else if(side===dir)goOk++;
+    step();
+   }
+   document.getElementById('ssL').onclick=function(){answer('left')};
+   document.getElementById('ssR').onclick=function(){answer('right')};
+   if(isStop){
+    stopTimer=setTimeout(function(){
+     if(QID!==my||answered)return;
+     var box=document.getElementById('ssBox');
+     if(box){box.style.background='#8c1f1f';box.style.color='#fff';box.innerHTML='توقف ✋'}
+     var l=document.getElementById('ssL'),r=document.getElementById('ssR');
+     if(l)l.disabled=true;if(r)r.disabled=true;
+     setTimeout(function(){
+      if(QID!==my||answered)return;
+      answered=true;stopOk++;
+      step();
+     },900);
+    },260);
+   }
+  }
+  step();
+ };
+
+ /* 4) الإيقاع — reproduce a four-beat pattern */
+ NG.rhythm=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var beats=4,gap=600,taps=[],i=0,my=QID;
+  modal('<h2>🥁 الإيقاع</h2><p class="subtle">هنعرض ٤ نبضات. راقب الفاصل بينهم، وبعدين كرره بنفس السرعة.</p><button class="primary" id="rhGo">ابدأ</button>');
+  my=QID;
+  document.getElementById('rhGo').onclick=function(){
+   var n=0;
+   modal('<h2>🥁 استعد…</h2><div id="rhBox" class="tile" style="min-height:130px;font-size:48px">·</div>');
+   my=QID;
+   var iv=setInterval(function(){
+    if(QID!==my){clearInterval(iv);return}
+    var box=document.getElementById('rhBox');
+    if(!box){clearInterval(iv);return}
+    box.textContent=(n%2===0)?'●':'○';
+    box.style.background=(n%2===0)?'#2f7bd0':'#101c33';
+    n++;
+    if(n>beats){clearInterval(iv);setTimeout(askTaps,700)}
+   },gap);
+   function askTaps(){
+    if(QID!==my)return;
+    taps=[];
+    modal('<h2>🥁 دورك</h2><p class="subtle">دوس «نبضة» ٤ مرات بنفس السرعة اللي سمعتها</p><button class="primary" id="rhTap" style="min-height:120px;font-size:24px">نبضة</button>');
+    my=QID;
+    document.getElementById('rhTap').onclick=function(){
+     taps.push(Date.now());
+     if(taps.length<beats)return;
+     var gaps=[];for(var j=1;j<taps.length;j++)gaps.push(taps[j]-taps[j-1]);
+     var avg=gaps.reduce(function(a,b){return a+b},0)/gaps.length;
+     var err=Math.abs(avg-gap)/gap;
+     var spread=Math.max.apply(null,gaps)-Math.min.apply(null,gaps);
+     var ok=err<=0.15&&spread<=220;
+     finish(ok?22:Math.max(5,Math.round(22-err*40)),'تركيز',ok);
+     modal('<h2>سرعتك كانت '+Math.round(avg)+' مللي ثانية</h2><p class="subtle">المطلوب '+gap+'. الفرق '+Math.round(err*100)+'٪، والتفاوت بين النبضات '+spread+' مللي ثانية. ده اللي بيقيس انتظام التوقيت.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+    };
+   }
+  };
+ };
+
+ /* 5) تبديل المهام — number/letter alternation, timed */
+ NG.switchtask=function(cb){
+  window.__gameNext=typeof cb==='function'?cb:null;
+  var order=['1','أ','2','ب','3','ج','4','د'];
+  var tiles=[['1','رقم'],['2','رقم'],['3','رقم'],['4','رقم'],['أ','حرف'],['ب','حرف'],['ج','حرف'],['د','حرف']].sort(function(){return Math.random()-.5});
+  var idx=0,errors=0,t0=Date.now();
+  function draw(){
+   var html='<h2>🔀 تبديل المهام</h2><p class="subtle">اضغط بالترتيب: 1 ← أ ← 2 ← ب ← 3 ← ج ← 4 ← د. التالي: '+(order[idx]||'خلص')+'</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px">';
+   tiles.forEach(function(t,j){
+    html+='<button class="opt" data-t="'+j+'" style="min-height:62px;font-size:24px;font-weight:800;'+(t[1]==='حرف'?'background:#1d3a63':'background:#14324f')+'">'+t[0]+'</button>';
+   });
+   html+='</div>';
+   modal(html);
+   Array.prototype.forEach.call(document.querySelectorAll('#modalbody .opt'),function(b){
+    b.onclick=function(){
+     var v=tiles[+b.getAttribute('data-t')][0];
+     if(v===order[idx]){idx++}
+     else{errors++}
+     if(idx>=order.length){
+      var secs=Math.max(1,Math.round((Date.now()-t0)/1000));
+      var ok=errors<=1&&secs<=25;
+      finish(ok?24:Math.max(5,24-errors*4-Math.max(0,secs-25)),'تركيز',ok);
+      modal('<h2>خلصت في '+secs+' ثانية</h2><p class="subtle">غلطات: '+errors+'. الهدف: أقل من غلطتين وفي أقل من ٢٥ ثانية. المهارة هنا هي التبديل بين نوعين من المعلومات، مش العد ولا الحفظ.</p><button class="primary" onclick="closeModal();window.__gameNext&&window.__gameNext()">متابعة</button>');
+      return;
+     }
+     draw();
+    };
+   });
+  }
+  draw();
  };
 })();
 </script>
