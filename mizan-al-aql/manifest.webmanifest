@@ -1,0 +1,48 @@
+{
+  "name": "ميزان العقل — تدريب وتقييم ذهني",
+  "short_name": "ميزان العقل",
+  "description": "ميزان العقل: تدريبات وألعاب ذهنية وتقييم يقيس الذاكرة والانتباه والسرعة والمنطق.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F4E9",
+  "theme_color": "#0B3A31",
+  "categories": [
+    "education",
+    "health",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "التقييم الذهني",
+      "url": "./#assess"
+    },
+    {
+      "name": "تحدي اليوم",
+      "url": "./#daily"
+    }
+  ]
+}
