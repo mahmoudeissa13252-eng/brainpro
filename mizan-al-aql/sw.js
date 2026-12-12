@@ -1,11 +1,14 @@
 /* ميزان العقل — service worker: offline-first app shell */
-const CACHE = 'mizan-aql-2026-12-10b';
+const CACHE = 'mizan-aql-2026-12-12-brand1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './favicon.svg',
-  './17-apple-touch-icon.png'
+  './17-apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
 ];
 
 self.addEventListener('install', (e) => {
