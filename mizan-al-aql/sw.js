@@ -1,5 +1,5 @@
 /* ميزان العقل — service worker: offline-first app shell */
-const CACHE = 'mizan-aql-2026-12-12-brand1';
+const CACHE = 'mizan-aql-2026-12-15-overhaul1';
 const ASSETS = [
   './',
   './index.html',
